@@ -1,0 +1,656 @@
+@prefix : <https://w3id.org/adiro/adiro_provenance#> .
+@base <https://w3id.org/adiro/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix vann: <http://purl.org/vocab/vann/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix ct: <https://standards.iso.org/iso/21597/-1/ed-1/en/Container#> .
+
+#################################################################
+#    Ontology
+#################################################################
+
+<https://w3id.org/adiro/adiro_provenance> rdf:type owl:Ontology ;
+    rdfs:label "ADIRO Provenance Ontology" ;
+    rdfs:comment "Foundational, domain-neutral module for provenance. It lets any value inferred from a drawing be recorded as an assertion that carries its own source, confidence, and how it was produced, aligned to W3C PROV-O. The drawing modules import it." ;
+    dcterms:title "ADIRO Provenance Ontology" ;
+    vann:preferredNamespacePrefix "adprov" ;
+    vann:preferredNamespaceUri "https://w3id.org/adiro/adiro_provenance#"^^xsd:anyURI ;
+    dcterms:issued "2026-10-21"^^xsd:date ;
+    dcterms:modified "2026-11-30"^^xsd:date ;
+    dcterms:description "Foundational, domain-neutral module for provenance. It lets any value inferred from a drawing be recorded as an assertion that carries its own source, confidence, and how it was produced, aligned to W3C PROV-O. The drawing modules import it." ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dcterms:creator "Buro Happold - Machine Learning R&D" ;
+    dcterms:publisher "Buro Happold" ;
+    dcterms:replaces <https://w3id.org/adiro/aec_provenance> ;
+    owl:priorVersion <https://w3id.org/adiro/aec_provenance/1.0.0> ;
+    owl:priorVersion <https://w3id.org/adiro/aec_provenance/1.0.1> ;
+    owl:priorVersion <https://w3id.org/adiro/aec_provenance/1.1.0> ;
+    owl:priorVersion <https://w3id.org/adiro/adiro_provenance/2.0.0> ;
+    owl:priorVersion <https://w3id.org/adiro/adiro_provenance/2.1.0> ;
+    owl:priorVersion <https://w3id.org/adiro/adiro_provenance/2.2.0> ;
+    owl:priorVersion <https://w3id.org/adiro/adiro_provenance/2.3.0> ;
+    owl:priorVersion <https://w3id.org/adiro/adiro_provenance/2.3.1> ;
+    owl:versionIRI <https://w3id.org/adiro/adiro_provenance/2.3.2> ;
+    owl:versionInfo "2.3.2" .
+
+#################################################################
+#    PROV-O terms referenced for alignment
+#
+#    Declared locally (not owl:imports) so the module stays self-contained
+#    and the reasoning CI resolves everything offline via catalog-v001.xml
+#    without fetching PROV-O over the network. These are minimal typing stubs
+#    for the handful of PROV-O terms our alignment axioms point at; the
+#    authoritative definitions live at http://www.w3.org/ns/prov#.
+#    Credit: PROV-O alignment first suggested by Tianyang Huang.
+#################################################################
+
+prov:Entity rdf:type owl:Class ;
+    rdfs:label "Entity" ;
+    rdfs:comment "Typing stub for the PROV-O term of the same name, declared locally so this module stays self-contained and the reasoning CI resolves offline. A stub is a name, not a definition: the authoritative axioms live at the source that rdfs:isDefinedBy points at. PROV-O declares prov:Entity owl:disjointWith prov:Activity, which is why the alignment below is seated carefully: a FieldAssertion is the Entity produced, an InferenceMeta is the Activity that produced it, and nothing may be both." ;
+    rdfs:isDefinedBy <http://www.w3.org/ns/prov#> .
+
+prov:Activity rdf:type owl:Class ;
+    rdfs:label "Activity" ;
+    rdfs:comment "Typing stub for the PROV-O term of the same name, declared locally so this module stays self-contained and the reasoning CI resolves offline. A stub is a name, not a definition: the authoritative axioms live at the source that rdfs:isDefinedBy points at. Disjoint with prov:Entity in PROV-O - see prov:Entity above." ;
+    rdfs:isDefinedBy <http://www.w3.org/ns/prov#> .
+
+prov:Agent rdf:type owl:Class ;
+    rdfs:label "Agent" ;
+    rdfs:comment "Typing stub for the PROV-O term of the same name, declared locally so this module stays self-contained and the reasoning CI resolves offline. A stub is a name, not a definition: the authoritative axioms live at the source that rdfs:isDefinedBy points at." ;
+    rdfs:isDefinedBy <http://www.w3.org/ns/prov#> .
+
+prov:wasGeneratedBy rdf:type owl:ObjectProperty ;
+    rdfs:label "wasGeneratedBy" ;
+    rdfs:comment "Typing stub for the PROV-O term of the same name, declared locally so this module stays self-contained and the reasoning CI resolves offline. A stub is a name, not a definition: the authoritative axioms live at the source that rdfs:isDefinedBy points at. (rdfs:domain prov:Entity, rdfs:range prov:Activity)" ;
+    rdfs:isDefinedBy <http://www.w3.org/ns/prov#> .
+
+prov:wasAssociatedWith rdf:type owl:ObjectProperty ;
+    rdfs:label "wasAssociatedWith" ;
+    rdfs:comment "Typing stub for the PROV-O term of the same name, declared locally so this module stays self-contained and the reasoning CI resolves offline. A stub is a name, not a definition: the authoritative axioms live at the source that rdfs:isDefinedBy points at. (rdfs:domain prov:Activity, rdfs:range prov:Agent)" ;
+    rdfs:isDefinedBy <http://www.w3.org/ns/prov#> .
+
+prov:used rdf:type owl:ObjectProperty ;
+    rdfs:label "used" ;
+    rdfs:comment "Typing stub for the PROV-O term of the same name, declared locally so this module stays self-contained and the reasoning CI resolves offline. A stub is a name, not a definition: the authoritative axioms live at the source that rdfs:isDefinedBy points at. (rdfs:domain prov:Activity, rdfs:range prov:Entity)" ;
+    rdfs:isDefinedBy <http://www.w3.org/ns/prov#> .
+
+prov:wasDerivedFrom rdf:type owl:ObjectProperty ;
+    rdfs:label "wasDerivedFrom" ;
+    rdfs:comment "Typing stub for the PROV-O term of the same name, declared locally so this module stays self-contained and the reasoning CI resolves offline. A stub is a name, not a definition: the authoritative axioms live at the source that rdfs:isDefinedBy points at. (rdfs:domain prov:Entity, rdfs:range prov:Entity). ADIRO uses it between two DrawingFiles: a file made from another one (a format conversion, a page split out of a PDF) was derived from it, and only the original records a sourceLocation." ;
+    rdfs:isDefinedBy <http://www.w3.org/ns/prov#> .
+
+prov:startedAtTime rdf:type owl:DatatypeProperty ;
+    rdfs:label "startedAtTime" ;
+    rdfs:comment "Typing stub for the PROV-O term of the same name, declared locally so this module stays self-contained and the reasoning CI resolves offline. A stub is a name, not a definition: the authoritative axioms live at the source that rdfs:isDefinedBy points at. (rdfs:domain prov:Activity, rdfs:range xsd:dateTime). ADIRO uses it for when an extraction run started; its steps record when each ended with inferredAt." ;
+    rdfs:isDefinedBy <http://www.w3.org/ns/prov#> .
+
+prov:endedAtTime rdf:type owl:DatatypeProperty ;
+    rdfs:label "endedAtTime" ;
+    rdfs:comment "Typing stub for the PROV-O term of the same name, declared locally so this module stays self-contained and the reasoning CI resolves offline. A stub is a name, not a definition: the authoritative axioms live at the source that rdfs:isDefinedBy points at. (rdfs:domain prov:Activity, rdfs:range xsd:dateTime). ADIRO's own :inferredAt declares rdfs:range xsd:dateTime, so the precision is asserted where it belongs - on the term this suite owns." ;
+    rdfs:isDefinedBy <http://www.w3.org/ns/prov#> .
+
+#################################################################
+#    DCMI term referenced for the parts of an extraction run
+#
+#    Declared locally for the same reason as the PROV-O stubs above.
+#################################################################
+
+dcterms:isPartOf rdf:type owl:ObjectProperty ;
+    rdfs:label "isPartOf" ;
+    rdfs:comment "Typing stub for the DCMI Metadata Terms property of the same name, declared locally so this module stays self-contained and the reasoning CI resolves offline. A stub is a name, not a definition: the authoritative definition lives at the source that rdfs:isDefinedBy points at. ADIRO uses it between the steps of an extraction run and the run: each step (an InferenceMeta, such as detecting the title block or reading its text) is part of the run (a prov:Activity) it was performed in." ;
+    rdfs:isDefinedBy <http://purl.org/dc/terms/> .
+
+#################################################################
+#    SKOS term referenced for field kinds
+#
+#    Declared locally for the same reason as the PROV-O stubs above.
+#################################################################
+
+skos:Concept rdf:type owl:Class ;
+    rdfs:label "Concept" ;
+    rdfs:comment "Typing stub for the SKOS class of the same name, declared locally so this module stays self-contained and the reasoning CI resolves offline. A stub is a name, not a definition: the authoritative definition lives at the source that rdfs:isDefinedBy points at. ADIRO uses it as the superclass of FieldKind and as the range of assertsFieldKind." ;
+    rdfs:isDefinedBy <http://www.w3.org/2004/02/skos/core#> .
+
+#################################################################
+#    Annotation Properties - field-kind metadata
+#
+#    A field kind (FieldKind, below) is a kind of field printed on a drawing,
+#    kept as data in a field-kind scheme that the importing module defines
+#    (the TitleblockFieldScheme in adiro_drawing_metadata). These annotations
+#    describe a field kind; they carry no reasoning weight.
+#################################################################
+
+:expectedRange rdf:type owl:AnnotationProperty ;
+    rdfs:label "expectedRange" ;
+    skos:definition "On a FieldKind: the type of its value, a datatype (such as xsd:string or xsd:date) or a class (such as Person or Organisation). It says whether an assertion of this kind records its value with hasLiteralValue or with hasValueEntity."@en .
+
+:mapsToFieldProperty rdf:type owl:AnnotationProperty ;
+    rdfs:label "mapsToFieldProperty" ;
+    skos:definition "On a FieldKind, the ADIRO property that an accepted assertion of this kind (hasAcceptance Accepted) that has a value is promoted to, on the subject of the assertion (assertedAbout)."@en ;
+    rdfs:comment "For example, ?a assertedAbout ?s ; assertsFieldKind ?k . ?k mapsToFieldProperty ?p gives ?s ?p with the value. The domain of that property is the class of the subject, such as Titleblock for assertsClient or Project for projectNumber. Annotation only: the promotion is a query that tooling runs on acceptance, not reasoning." .
+
+#################################################################
+#    Classes
+#################################################################
+
+:InferredEntity rdf:type owl:Class ;
+    rdfs:label "Inferred Entity" ;
+    skos:definition "Anything ADIRO infers or extracts that carries its own provenance and confidence - the shared superclass of everything an inference/extraction step produces as a first-class, provenance-bearing individual."@en ;
+    rdfs:comment "A field-value claim (FieldAssertion, here) is one; a spatial localisation (a BoundingBox, in adiro_geometry) is another. It exists so that hasInferenceMeta and hasConfidence apply uniformly to any such product, not only to a field-value claim: a detected box is an inferred entity with its own producer and score, distinct from the confidence in the value read at that box. In PROV-O terms this is the prov:Entity an inference activity generated. The producing step can be a model or a person: a human annotation (a box drawn by hand, a field typed in) is an inference step performed by a person, recorded with inferredBy that person (an adprov:Person) and no inferredWith, and it carries a confidence only if one is given. A model's output and a person's label are told apart by who inferredBy is." ;
+    rdfs:subClassOf prov:Entity .
+
+:FieldAssertion rdf:type owl:Class ;
+    rdfs:label "Field Assertion" ;
+    skos:definition "A single reified assertion that some source makes a value-claim about a field kind."@en ;
+    rdfs:comment "Reifying the claim (rather than attaching the value straight to a subject) lets each printed occurrence carry its own provenance - which region asserted it (assertedBy), what produced it (hasInferenceMeta), and with what confidence (hasConfidence) - independently of the value it states. The value is a literal (hasLiteralValue) for datatype-valued fields or an entity (hasValueEntity) for object-valued fields. An assertion has a value or, when none was found, an outcome (hasOutcome); it is promoted to a direct statement on its subject only once it is Accepted (hasAcceptance), by tooling and never by reasoning. Conflicting assertions across sources are surfaced, not silently merged, and a later one that replaces an earlier says so with supersedes. A kind of InferredEntity, so it carries the shared provenance/confidence; in PROV-O terms the prov:Entity an extraction produced, which is why the PROV alignment is seated across two classes rather than all on one." ;
+    rdfs:subClassOf :InferredEntity .
+
+:InferenceMeta rdf:type owl:Class ;
+    rdfs:label "Inference Meta" ;
+    skos:definition "Provenance metadata for an inferred or extracted assertion: what produced it (inferredBy / inferredWith), the source it was derived from (inferredFrom), and when (inferredAt)."@en ;
+    rdfs:comment "Modelled as a separate object so several assertions can share one inference record and so provenance can be added without touching the value. Analogous to DANO's DrawingElementMeta, but aligned to PROV-O: this is the prov:Activity that produced the assertion, NOT a prov:Entity. PROV-O declares those two owl:disjointWith, so the distinction is load-bearing rather than stylistic. In an extraction run, each step (detecting a region, reading text, extracting fields) is an InferenceMeta with the model that step used, and is part of the run (dcterms:isPartOf), itself a prov:Activity; the Configuration a step used (a prompt, rendering settings) is recorded with prov:used." ;
+    rdfs:subClassOf prov:Activity .
+
+:FieldKind rdf:type owl:Class ;
+    rdfs:label "Field Kind" ;
+    skos:definition "A kind of field printed on a drawing, such as the scale, the client or who drew it, kept as data: each kind is an individual of this class in a field-kind scheme (the TitleblockFieldScheme, in adiro_drawing_metadata), so a new kind is a new individual and not a new class or property."@en ;
+    rdfs:comment "A FieldAssertion names its kind with assertsFieldKind. A field kind carries the names it is printed under (skos:prefLabel and skos:altLabel, in each language), examples of values (skos:example), the type of its value (expectedRange) and the property an accepted value is promoted to (mapsToFieldProperty), whose domain is the class of the subject the value is about." ;
+    rdfs:subClassOf skos:Concept .
+
+:Configuration rdf:type owl:Class ;
+    rdfs:label "Configuration" ;
+    skos:definition "The settings a step of an extraction used, kept as text (configurationContent): a prompt, rendering settings, size limits, model parameters."@en ;
+    rdfs:comment "ADIRO does not model what is inside, so any setting can be recorded without a new term. A configuration is identified by its content: the same content used on thousands of pages should be one individual. A step records that it used a configuration with prov:used; where the configuration varies from page to page, as a prompt can, the InferenceMeta of that page records it. A resolution is not a configuration: coordinates depend on it, so it is recorded on the coordinate frame it gives (resolutionDpi, in adiro_geometry)." ;
+    rdfs:subClassOf prov:Entity .
+
+#################################################################
+#    Object Properties
+#################################################################
+
+:assertsFieldKind rdf:type owl:ObjectProperty ;
+    rdfs:label "assertsFieldKind" ;
+    skos:definition "The field kind this assertion is about: a FieldKind in a field-kind scheme, such as the title-block field for the scale or for the client."@en ;
+    rdfs:comment "Keeping the kind as data, rather than a property per field, lets the names and synonyms of a field live on its kind and keeps the number of properties small. The range is skos:Concept, the superclass of FieldKind." ;
+    rdfs:domain :FieldAssertion ;
+    rdfs:range skos:Concept .
+
+:assertedBy rdf:type owl:ObjectProperty ;
+    rdfs:label "assertedBy" ;
+    skos:definition "The source that makes this assertion - typically the drawing region it was read from (e.g. a Titleblock or a Layout)."@en ;
+    rdfs:comment "This is the provenance that lets the same field kind asserted by different regions be distinguished (e.g. a sheet's scale read from the title block versus the same sheet's scale read from a general note), which a fixed domain on a per-field property cannot express." ;
+    rdfs:domain :FieldAssertion .
+
+:assertedAbout rdf:type owl:ObjectProperty ;
+    rdfs:label "assertedAbout" ;
+    skos:definition "The subject the claim is ABOUT - the thing a validated assertion is promoted onto."@en ;
+    rdfs:comment "Distinct from assertedBy, which records where the claim was read FROM: a drawn-by name is read from a title-block region (assertedBy) but is a claim about a particular DrawingRevision (assertedAbout), and a sheet has many revisions, so the subject cannot be recovered from the region alone. Without it, mapsToFieldProperty names a property but nothing names the individual to hang it on, and promotion is not expressible. No rdfs:range is asserted: the subjects differ per field kind - Titleblock, DrawingSheet, DrawingRevision, DrawingPackage, Project - and a narrower range would entail those subjects are of a type they are not." ;
+    rdfs:domain :FieldAssertion .
+
+:hasValueEntity rdf:type owl:ObjectProperty ;
+    rdfs:label "hasValueEntity" ;
+    skos:definition "For object-valued field kinds, the entity that is the asserted value - e.g. a Person or Organisation."@en ;
+    rdfs:comment "Used instead of hasLiteralValue when the field references a thing rather than states a string, which is what makes cross-sheet questions ('everything checked by X') answerable." ;
+    rdfs:domain :FieldAssertion .
+
+:hasInferenceMeta rdf:type owl:ObjectProperty ;
+    rdfs:label "hasInferenceMeta" ;
+    skos:definition "Links an inferred entity (a FieldAssertion, a BoundingBox, ...) to the InferenceMeta describing what produced it, from where, and when. Aligned to prov:wasGeneratedBy: the entity (a prov:Entity) was generated by the inference (a prov:Activity)."@en ;
+    rdfs:subPropertyOf prov:wasGeneratedBy ;
+    rdfs:domain :InferredEntity ;
+    rdfs:range :InferenceMeta .
+
+:inferredBy rdf:type owl:ObjectProperty ;
+    rdfs:label "inferredBy" ;
+    skos:definition "The actor, organisation or software that produced this inference: a person (an adprov:Person) when a human annotated, a software agent when a model predicted."@en ;
+    rdfs:comment "Aligned to prov:wasAssociatedWith - the agent the inference activity was associated with." ;
+    rdfs:subPropertyOf prov:wasAssociatedWith ;
+    rdfs:domain :InferenceMeta ;
+    rdfs:range prov:Agent .
+
+:inferredWith rdf:type owl:ObjectProperty ;
+    rdfs:label "inferredWith" ;
+    rdfs:subPropertyOf prov:used ;
+    skos:definition "The algorithm or model (ideally with version) used to produce this inference. Distinct from inferredBy, which names the responsible actor; inferredWith names the tool."@en ;
+    rdfs:comment "Aligned to prov:used - the activity used this model." ;
+    rdfs:domain :InferenceMeta .
+
+:inferredFrom rdf:type owl:ObjectProperty ;
+    rdfs:label "inferredFrom" ;
+    skos:definition "The source the value was derived from - e.g. the origin file, page or region. Aligned to prov:used - the activity used this source."@en ;
+    rdfs:subPropertyOf prov:used ;
+    rdfs:domain :InferenceMeta .
+
+#################################################################
+#    Datatype Properties
+#################################################################
+
+:configurationContent rdf:type owl:DatatypeProperty ;
+    rdfs:label "configurationContent" ;
+    skos:definition "The content of a Configuration, as text: the prompt as sent, or the settings serialised in the format the step reads them in, kept verbatim so a step can be repeated with exactly the same settings."@en ;
+    rdfs:comment "It is published with the data, so it carries no credentials: keys, tokens and private endpoints are removed before it is recorded." ;
+    rdfs:domain :Configuration ;
+    rdfs:range xsd:string .
+
+:hasLiteralValue rdf:type owl:DatatypeProperty ;
+    rdfs:label "hasLiteralValue" ;
+    skos:definition "For datatype-valued field kinds, the literal value asserted, kept verbatim (not normalised, expanded or translated at extraction time)."@en ;
+    rdfs:domain :FieldAssertion ;
+    rdfs:range rdfs:Literal .
+
+:capturedCaption rdf:type owl:DatatypeProperty ;
+    rdfs:label "capturedCaption" ;
+    skos:definition "The caption/label text exactly as printed on the drawing for this assertion (e.g. 'Verfasser', 'Dwg. Desc.')."@en ;
+    rdfs:comment "Retained even when the field kind is uncertain, so the ground truth of what was on the sheet is never lost and mapping can be revisited later." ;
+    rdfs:domain :FieldAssertion ;
+    rdfs:range xsd:string .
+
+:hasConfidence rdf:type owl:DatatypeProperty ;
+    rdfs:label "hasConfidence" ;
+    skos:definition "Confidence of the inference behind an inferred entity, as a decimal in [0,1]: the score a model gives, or, for a human annotation, absent (or 1 when the annotator is taken as certain)."@en ;
+    rdfs:comment "Applies to any InferredEntity - the confidence in a field-value claim (FieldAssertion) and the confidence in a detected localisation (a BoundingBox in adiro_geometry) are separate values, each carried on the individual it belongs to. Carried on the individual rather than on a triple, which keeps confidence in the graph without requiring RDF-star or statement reification. The range is an OWL 2 datatype restriction on xsd:decimal with minInclusive 0 and maxInclusive 1, so the [0,1] bound is asserted rather than only described in prose. Note this cannot fire in CI today: the reasoning gate runs over the T-Box in src/ and the repository holds no instance data, so the bound becomes enforceable when an A-Box exists (GitHub issue #22)." ;
+    rdfs:domain :InferredEntity ;
+    rdfs:range [ rdf:type rdfs:Datatype ;
+                 owl:onDatatype xsd:decimal ;
+                 owl:withRestrictions ( [ xsd:minInclusive "0.0"^^xsd:decimal ]
+                                        [ xsd:maxInclusive "1.0"^^xsd:decimal ] ) ] .
+
+:inferredAt rdf:type owl:DatatypeProperty ;
+    rdfs:label "inferredAt" ;
+    skos:definition "The time the inference was produced. Aligned to prov:endedAtTime - when the inference activity ended."@en ;
+    rdfs:subPropertyOf prov:endedAtTime ;
+    rdfs:domain :InferenceMeta ;
+    rdfs:range xsd:dateTime .
+
+#################################################################
+#    ISO 21597-1 (ICDD) terms referenced for alignment
+#
+#    Declared locally (not owl:imports), for the same reason as the PROV-O
+#    stubs above. They are typing stubs of the terms of edition 1 of the
+#    standard (the edition is part of its namespace); a stub is a name, not
+#    a definition, and carries none of the standard's axioms. The classes
+#    below are subclasses of them; the properties are related to the
+#    standard's by skos:closeMatch only, because every ICDD property is
+#    functional and createdBy has the container as its domain.
+#################################################################
+
+ct:Document rdf:type owl:Class ;
+    rdfs:label "Document (ISO 21597-1)" ;
+    rdfs:comment "Typing stub for the ISO 21597-1 (ICDD) term Document, edition 1: an abstract reference to a document inside or outside a container. A stub is a name, not a definition: the authoritative axioms live at the source that rdfs:isDefinedBy points at." ;
+    rdfs:isDefinedBy <https://standards.iso.org/iso/21597/-1/ed-1/en/Container.rdf> .
+
+ct:Party rdf:type owl:Class ;
+    rdfs:label "Party (ISO 21597-1)" ;
+    rdfs:comment "Typing stub for the ISO 21597-1 (ICDD) term Party, edition 1: the generalisation of an organisation and a person. A stub is a name, not a definition: the authoritative axioms live at the source that rdfs:isDefinedBy points at." ;
+    rdfs:isDefinedBy <https://standards.iso.org/iso/21597/-1/ed-1/en/Container.rdf> .
+
+ct:Person rdf:type owl:Class ;
+    rdfs:label "Person (ISO 21597-1)" ;
+    rdfs:comment "Typing stub for the ISO 21597-1 (ICDD) term Person, edition 1. A stub is a name, not a definition: the authoritative axioms live at the source that rdfs:isDefinedBy points at." ;
+    rdfs:isDefinedBy <https://standards.iso.org/iso/21597/-1/ed-1/en/Container.rdf> .
+
+ct:Organisation rdf:type owl:Class ;
+    rdfs:label "Organisation (ISO 21597-1)" ;
+    rdfs:comment "Typing stub for the ISO 21597-1 (ICDD) term Organisation, edition 1. A stub is a name, not a definition: the authoritative axioms live at the source that rdfs:isDefinedBy points at." ;
+    rdfs:isDefinedBy <https://standards.iso.org/iso/21597/-1/ed-1/en/Container.rdf> .
+
+#################################################################
+#    Classes - agents
+#################################################################
+
+:Party rdf:type owl:Class ;
+    rdfs:label "Party" ;
+    skos:definition "A person or an organisation: whoever made, saved or is named on something."@en ;
+    rdfs:comment "Abstract: every party is exactly a Person or an Organisation, never both and never neither (their disjoint union), as in ISO 21597-1. Software that produced a file is not a party; a PROV activity records it." ;
+    owl:disjointUnionOf ( :Person :Organisation ) ;
+    rdfs:subClassOf prov:Agent , ct:Party .
+
+:Person rdf:type owl:Class ;
+    rdfs:label "Person" ;
+    skos:definition "A named individual: a person named on a drawing (the author, a checker, an approver) or who made or saved a file."@en ;
+    rdfs:comment "Transcribed as printed, so possibly only initials. The role is expressed by the property that points to the person, not by subclassing." ;
+    rdfs:subClassOf :Party , ct:Person .
+
+:Organisation rdf:type owl:Class ;
+    rdfs:label "Organisation" ;
+    skos:definition "A legal entity: the client, the originator, a legal owner or a responsible department named on a drawing, or the organisation that made or saved a file."@en ;
+    rdfs:comment "Modelled as a class rather than a string so that one organisation recurring across many drawings is a single individual, which is what makes cross-drawing questions answerable." ;
+    rdfs:subClassOf :Party , ct:Organisation .
+
+#################################################################
+#    Classes - files and pages
+#
+#    A drawing lives in a file, and a PDF holds many drawings, one per
+#    page. The file, the page of it, and the coordinate frame (in
+#    adiro_geometry) that reads the page are kept apart so that nothing is
+#    stated twice. File metadata comes from the storage system, so it
+#    carries no confidence: these are not InferredEntity.
+#################################################################
+
+:DrawingFile rdf:type owl:Class ;
+    rdfs:label "Drawing File" ;
+    skos:definition "A reference to a document in which drawings are stored: not the bytes, but what identifies and locates them (name, media type, content hash, where it was obtained from, where it is stored, when and by whom it was made and last changed, how many pages it has)."@en ;
+    rdfs:comment "The content hash is its identity; the storage location is a fact that changes when the file is moved, and more than one is allowed (copies), while the source location is where the file came from. A subclass of the ISO 21597-1 Document, which is likewise a reference." ;
+    rdfs:subClassOf prov:Entity , ct:Document .
+
+:FilePage rdf:type owl:Class ;
+    rdfs:label "File Page" ;
+    skos:definition "One page of one DrawingFile, counted from 1; a single-page or raster file has page 1."@en ;
+    rdfs:comment "It holds what is true of the page itself: its number, the file it belongs to, its rotation and its display size in points. A drawing is linked to the page it is on, and a coordinate frame reads the page in one coordinate convention." ;
+    rdfs:subClassOf prov:Entity .
+
+#################################################################
+#    Properties - files
+#
+#    Names follow ISO 21597-1 where the meaning is the same; each is related
+#    to the standard's term, to Dublin Core terms (ISO 15836-2) and to DCAT
+#    by skos:closeMatch, never as a subproperty.
+#################################################################
+
+:fileName rdf:type owl:DatatypeProperty ;
+    rdfs:label "fileName" ;
+    skos:definition "The name of the file, with its extension, as the storage system gives it."@en ;
+    rdfs:domain :DrawingFile ;
+    rdfs:range xsd:string ;
+    skos:closeMatch ct:name , dcterms:title .
+
+:mediaType rdf:type owl:DatatypeProperty ;
+    skos:definition "The IANA media type of the file, for example application/pdf or image/tiff."@en ;
+    rdfs:label "mediaType" ;
+    rdfs:domain :DrawingFile ;
+    rdfs:range xsd:string ;
+    skos:closeMatch ct:format , dcterms:format , dcat:mediaType .
+
+:contentHash rdf:type owl:DatatypeProperty ;
+    rdfs:label "contentHash" ;
+    skos:definition "The hash of the bytes of the file, as a hexadecimal string."@en ;
+    rdfs:comment "It identifies the content: two files with the same hash and algorithm are the same bytes, wherever they are stored, and a hash that no longer matches means an extraction was made from other bytes." ;
+    rdfs:domain :DrawingFile ;
+    rdfs:range xsd:string ;
+    skos:closeMatch ct:checksum .
+
+:hashAlgorithm rdf:type owl:DatatypeProperty ;
+    rdfs:label "hashAlgorithm" ;
+    skos:definition "The algorithm that produced the contentHash, for example sha256."@en ;
+    rdfs:domain :DrawingFile ;
+    rdfs:range xsd:string ;
+    skos:closeMatch ct:checksumAlgorithm .
+
+:storageLocation rdf:type owl:DatatypeProperty ;
+    rdfs:label "storageLocation" ;
+    skos:definition "Where a copy of the file is stored: an address in a document-management or cloud storage system, or a path as a file address."@en ;
+    rdfs:comment "More than one is allowed, and a location changes when the file is moved; the contentHash is what stays the same. It may be a relative reference (RFC 3986, such as crops/page-1-titleblock.png), resolved against the root of the dataset the data belongs to, which the data does not record: a dataset that is moved keeps its relative locations. A public release accepts only absolute addresses on its allowed hosts, so a relative location is resolved before release." ;
+    rdfs:domain :DrawingFile ;
+    rdfs:range xsd:anyURI ;
+    skos:closeMatch ct:url , dcat:downloadURL .
+
+:sourceLocation rdf:type owl:DatatypeProperty ;
+    rdfs:label "sourceLocation" ;
+    skos:definition "Where the file was obtained from: the address its bytes were fetched from, such as a public archive's download address, or the address in an organisation's own storage when that is the only known origin."@en ;
+    rdfs:comment "Unlike storageLocation, it does not change when copies are moved. A file made from another file (converted, split into pages) records its origin through prov:wasDerivedFrom to that file, not a sourceLocation of its own." ;
+    rdfs:domain :DrawingFile ;
+    rdfs:range xsd:anyURI ;
+    skos:closeMatch dcat:downloadURL , dcterms:source .
+
+:sourcePage rdf:type owl:DatatypeProperty ;
+    rdfs:label "sourcePage" ;
+    skos:definition "The page at the file's origin that describes it, such as a catalogue record or a landing page, which is often a more lasting address than the file's own sourceLocation."@en ;
+    rdfs:domain :DrawingFile ;
+    rdfs:range xsd:anyURI ;
+    skos:closeMatch dcat:landingPage .
+
+:fileCreatedAt rdf:type owl:DatatypeProperty ;
+    rdfs:label "fileCreatedAt" ;
+    skos:definition "When the file was created, as the storage system records it."@en ;
+    rdfs:comment "Not the drawing's issue date (issueDate)." ;
+    rdfs:domain :DrawingFile ;
+    rdfs:range xsd:dateTime ;
+    skos:closeMatch ct:creationDate , dcterms:created .
+
+:fileModifiedAt rdf:type owl:DatatypeProperty ;
+    rdfs:label "fileModifiedAt" ;
+    skos:definition "When the file was last modified, as the storage system records it."@en ;
+    rdfs:domain :DrawingFile ;
+    rdfs:range xsd:dateTime ;
+    skos:closeMatch ct:modificationDate , dcterms:modified .
+
+:fileCreatedBy rdf:type owl:ObjectProperty ;
+    rdfs:label "fileCreatedBy" ;
+    skos:definition "The party that made the file in the storage system, usually whoever saved it."@en ;
+    rdfs:comment "Not the drawing's author, which is isAuthoredBy in adiro_drawing_metadata; a close match to, not the same as, Dublin Core creator and ICDD createdBy." ;
+    rdfs:domain :DrawingFile ;
+    rdfs:range :Party ;
+    skos:closeMatch ct:createdBy , dcterms:creator .
+
+:fileModifiedBy rdf:type owl:ObjectProperty ;
+    rdfs:label "fileModifiedBy" ;
+    skos:definition "A party that modified the file in the storage system. More than one is allowed."@en ;
+    rdfs:domain :DrawingFile ;
+    rdfs:range :Party ;
+    skos:closeMatch ct:modifiedBy , dcterms:contributor .
+
+:pageCount rdf:type owl:DatatypeProperty ;
+    rdfs:label "pageCount" ;
+    skos:definition "The number of pages of the file: 1 for a single-page or raster file."@en ;
+    rdfs:domain :DrawingFile ;
+    rdfs:range xsd:positiveInteger ;
+    skos:closeMatch dcterms:extent .
+
+:fileSize rdf:type owl:DatatypeProperty ;
+    rdfs:label "fileSize" ;
+    skos:definition "The size of the file in bytes."@en ;
+    rdfs:domain :DrawingFile ;
+    rdfs:range xsd:nonNegativeInteger ;
+    skos:closeMatch dcat:byteSize , dcterms:extent .
+
+#################################################################
+#    Properties - pages
+#################################################################
+
+:belongsToFile rdf:type owl:ObjectProperty ;
+    rdfs:label "belongsToFile" ;
+    skos:definition "The DrawingFile that a FilePage is a page of."@en ;
+    rdfs:comment "To go from a file to its pages, use the inverse path ^adprov:belongsToFile (ADIRO declares no named inverse properties)." ;
+    rdfs:domain :FilePage ;
+    rdfs:range :DrawingFile .
+
+:pageNumber rdf:type owl:DatatypeProperty ;
+    rdfs:label "pageNumber" ;
+    skos:definition "The number of the page within its file, counted from 1; a single-page or raster file has page 1."@en ;
+    rdfs:comment "A page can be written as an address with the page fragment of RFC 3778 (the file's address followed by #page=3), which counts from 1 as well. A zero-based index, where a program needs one, is this number minus one." ;
+    rdfs:domain :FilePage ;
+    rdfs:range xsd:positiveInteger .
+
+:displayWidthPt rdf:type owl:DatatypeProperty ;
+    rdfs:label "displayWidthPt" ;
+    skos:definition "The effective width of the page in points after the recorded page mapping (rotation and cropping); supports bounds checks on coordinates."@en ;
+    rdfs:comment "The measured size of this page of this file, not the paper format the drawing is meant for (sheetSize)." ;
+    rdfs:domain :FilePage ;
+    rdfs:range xsd:decimal .
+
+:displayHeightPt rdf:type owl:DatatypeProperty ;
+    rdfs:label "displayHeightPt" ;
+    skos:definition "The effective height of the page in points after the recorded page mapping (rotation and cropping); supports bounds checks on coordinates."@en ;
+    rdfs:comment "The measured size of this page of this file, not the paper format the drawing is meant for (sheetSize)." ;
+    rdfs:domain :FilePage ;
+    rdfs:range xsd:decimal .
+
+:pdfRotationDeg rdf:type owl:DatatypeProperty ;
+    rdfs:label "pdfRotationDeg" ;
+    skos:definition "The rotation recorded for the page, in degrees."@en ;
+    rdfs:comment "The page_display_pt coordinates of a coordinate frame already include the recorded page mapping, so this is for interpretation and validation: do not apply the rotation to the coordinates again." ;
+    rdfs:domain :FilePage ;
+    rdfs:range xsd:integer .
+
+#################################################################
+#    Classes - the kind of a step, and the text read
+#
+#    A step of an extraction run (an InferenceMeta) says what kind of step it
+#    is, so a step that produced nothing is still known for what it looked
+#    for. A TextReading holds the text a step read from a region or a page,
+#    whether or not it was read as a field.
+#################################################################
+
+:StepKind rdf:type owl:Class ;
+    rdfs:label "Step Kind" ;
+    skos:definition "What a step of an extraction did: RegionDetection, TextRecognition or FieldExtraction."@en ;
+    rdfs:comment "A closed list, so a new kind of step is a new value and not a new class. It tells steps apart when they use the same model, and it tells what a step looked for when it found nothing: a page that a region detection used, with no region found on it, was searched and has none, unless the step failed (an errorMessage on the step)." ;
+    owl:oneOf ( :RegionDetection :TextRecognition :FieldExtraction ) .
+
+:RegionDetection rdf:type owl:NamedIndividual , :StepKind ;
+    rdfs:label "Region detection" ;
+    skos:definition "A step that finds regions on a page, such as the title block, and gives each its bounding box."@en .
+
+:TextRecognition rdf:type owl:NamedIndividual , :StepKind ;
+    rdfs:label "Text recognition" ;
+    skos:definition "A step that reads the text of a region or of a whole page, as it is printed, into a TextReading."@en .
+
+:FieldExtraction rdf:type owl:NamedIndividual , :StepKind ;
+    rdfs:label "Field extraction" ;
+    skos:definition "A step that turns text or an image into the values of fields (the title, the author, the drawing number), each recorded as a FieldAssertion."@en .
+
+:TextReading rdf:type owl:Class ;
+    rdfs:label "Text Reading" ;
+    skos:definition "The text a step read from one region, such as a title block, or from a whole page (isReadingOf), as it is printed and whether or not any of it was read as a field, so a drawing can be found by any word on it."@en ;
+    rdfs:comment "The text is readText, with the language as the literal's language tag when it is known. A reading that read nothing has an outcome instead (hasReadingOutcome): the region holds no text (Empty), it cannot be read (Illegible), or the step failed (Failed, with its errorMessage). A kind of InferredEntity: each reading has the step that produced it (hasInferenceMeta), so two runs that read the same region keep two readings." ;
+    rdfs:subClassOf :InferredEntity .
+
+#################################################################
+#    Classes - the outcome and the acceptance of an assertion
+#
+#    Two independent axes. The OUTCOME says what a search for a field found
+#    when it found no value; an assertion that has a value needs none. The
+#    ACCEPTANCE says whether the assertion was taken into the direct
+#    properties (see mapsToFieldProperty). The values of the outcome follow
+#    the ground-truth observation statuses (present, empty, illegible,
+#    absent). Both lists are closed enumerations.
+#################################################################
+
+:AssertionOutcome rdf:type owl:Class ;
+    rdfs:label "Assertion Outcome" ;
+    skos:definition "What a search for a field found, when it found no value: Empty, Illegible, NotPrinted, NotFound or Failed."@en ;
+    rdfs:comment "An assertion that has a value needs no outcome (the value is its outcome), and an assertion has a value or an outcome, never both. A TextReading that read no text has an outcome from the same list (hasReadingOutcome)." ;
+    owl:oneOf ( :Empty :Illegible :NotPrinted :NotFound :Failed ) .
+
+:Empty rdf:type owl:NamedIndividual , :AssertionOutcome ;
+    rdfs:label "Empty" ;
+    skos:definition "The field is printed on the drawing but holds no value (a blank cell). The ground-truth observation status 'empty'."@en .
+
+:Illegible rdf:type owl:NamedIndividual , :AssertionOutcome ;
+    rdfs:label "Illegible" ;
+    skos:definition "The field is printed on the drawing but cannot be read. The ground-truth observation status 'illegible'."@en .
+
+:NotPrinted rdf:type owl:NamedIndividual , :AssertionOutcome ;
+    rdfs:label "Not printed" ;
+    skos:definition "The drawing does not print the field at all, confirmed by a person (a reviewer or a ground-truth label)."@en ;
+    rdfs:comment "The ground-truth observation status 'absent'. For a field every drawing must have, such as the author, this is a defect of the drawing and not of the extraction." .
+
+:NotFound rdf:type owl:NamedIndividual , :AssertionOutcome ;
+    rdfs:label "Not found" ;
+    skos:definition "A model searched where the field is expected and matched nothing."@en ;
+    rdfs:comment "Not confirmed: the field may be missing from the drawing or merely missed, so it is retried or reviewed; it says nothing yet about the drawing." .
+
+:Failed rdf:type owl:NamedIndividual , :AssertionOutcome ;
+    rdfs:label "Failed" ;
+    skos:definition "The step did not complete: an error, a timeout or an unreadable input stopped it, so it searched nothing and says nothing about the drawing."@en ;
+    rdfs:comment "It is retried. The error is recorded with errorMessage. Not a ground-truth observation status: it is the extraction's own." .
+
+:AcceptanceStatus rdf:type owl:Class ;
+    rdfs:label "Acceptance Status" ;
+    skos:definition "Whether an assertion was taken into the direct properties of its subject: Pending (not yet decided), Accepted or Rejected."@en ;
+    rdfs:comment "Only an Accepted assertion that has a value is promoted by mapsToFieldProperty." ;
+    owl:oneOf ( :Pending :Accepted :Rejected ) .
+
+:Pending rdf:type owl:NamedIndividual , :AcceptanceStatus ;
+    rdfs:label "Pending" ;
+    skos:definition "Not yet accepted or rejected: the assertion is the extraction's record and its value is not yet a direct property."@en .
+
+:Accepted rdf:type owl:NamedIndividual , :AcceptanceStatus ;
+    rdfs:label "Accepted" ;
+    skos:definition "Taken in, by a pipeline rule (a confidence threshold, named by acceptedUnder) or by a person. An accepted assertion that has a value is promoted to a direct property."@en .
+
+:Rejected rdf:type owl:NamedIndividual , :AcceptanceStatus ;
+    rdfs:label "Rejected" ;
+    skos:definition "Decided against: the assertion stays as a record but is not promoted."@en .
+
+#################################################################
+#    Properties - the outcome and the acceptance of an assertion
+#################################################################
+
+:hasOutcome rdf:type owl:ObjectProperty ;
+    rdfs:label "hasOutcome" ;
+    skos:definition "What the search for this field found, when it found no value (an AssertionOutcome)."@en ;
+    rdfs:comment "An assertion with a hasLiteralValue or a hasValueEntity has no outcome." ;
+    rdfs:domain :FieldAssertion ;
+    rdfs:range :AssertionOutcome .
+
+:hasReadingOutcome rdf:type owl:ObjectProperty ;
+    rdfs:label "hasReadingOutcome" ;
+    skos:definition "Why a TextReading holds no text (an AssertionOutcome): the region holds none (Empty), it cannot be read (Illegible), or the step failed (Failed)."@en ;
+    rdfs:comment "A reading with readText has no outcome. A property of its own rather than hasOutcome, whose domain is FieldAssertion: a reading is not a claim about a field." ;
+    rdfs:domain :TextReading ;
+    rdfs:range :AssertionOutcome .
+
+:errorMessage rdf:type owl:DatatypeProperty ;
+    rdfs:label "errorMessage" ;
+    skos:definition "The error that stopped a step, as the step reported it."@en ;
+    rdfs:comment "On an inferred entity whose outcome is Failed (a reading, a field assertion), it is the error that stopped the step producing it. On a step (an InferenceMeta), it says that the step itself failed before it produced anything, so a page it used was not searched: a region detection that timed out is a failure, not a page with no region on it. It is published with the data, so credentials, keys and private addresses are removed before it is recorded." ;
+    rdfs:domain [ rdf:type owl:Class ; owl:unionOf ( :InferredEntity :InferenceMeta ) ] ;
+    rdfs:range xsd:string .
+
+:hasStepKind rdf:type owl:ObjectProperty ;
+    rdfs:label "hasStepKind" ;
+    skos:definition "What kind of step of an extraction this InferenceMeta is (a StepKind): a region detection, a text recognition or a field extraction."@en ;
+    rdfs:domain :InferenceMeta ;
+    rdfs:range :StepKind .
+
+:isReadingOf rdf:type owl:ObjectProperty ;
+    rdfs:label "isReadingOf" ;
+    skos:definition "What a TextReading read: a region, such as a title block (admeta:Titleblock), or a whole page (a FilePage)."@en ;
+    rdfs:comment "No range is declared, because the regions are defined by the modules that use this one." ;
+    rdfs:domain :TextReading .
+
+:readText rdf:type owl:DatatypeProperty ;
+    rdfs:label "readText" ;
+    skos:definition "The text a TextReading read, as printed, in reading order. The language, when known, is the literal's language tag (\"Erdgeschoss\"@de); text whose language is not known is a plain string."@en ;
+    rdfs:domain :TextReading ;
+    rdfs:range rdfs:Literal .
+
+:hasAcceptance rdf:type owl:ObjectProperty ;
+    rdfs:label "hasAcceptance" ;
+    skos:definition "Whether this assertion was taken into the direct properties of its subject (an AcceptanceStatus)."@en ;
+    rdfs:comment "An assertion with no acceptance recorded is as good as Pending." ;
+    rdfs:domain :FieldAssertion ;
+    rdfs:range :AcceptanceStatus .
+
+:acceptedBy rdf:type owl:ObjectProperty ;
+    rdfs:label "acceptedBy" ;
+    skos:definition "The agent that accepted or rejected this assertion: a person for a review, or a software agent for a pipeline rule."@en ;
+    rdfs:domain :FieldAssertion ;
+    rdfs:range prov:Agent .
+
+:acceptedAt rdf:type owl:DatatypeProperty ;
+    rdfs:label "acceptedAt" ;
+    skos:definition "When this assertion was accepted or rejected."@en ;
+    rdfs:domain :FieldAssertion ;
+    rdfs:range xsd:dateTime .
+
+:acceptedUnder rdf:type owl:DatatypeProperty ;
+    rdfs:label "acceptedUnder" ;
+    skos:definition "An IRI naming the versioned policy under which this assertion was accepted: a confidence-threshold rule of the pipeline, or the annotation protocol and mapping version of a ground-truth campaign."@en ;
+    rdfs:comment "The threshold itself lives in the policy, not on each assertion, so a policy can be re-evaluated later." ;
+    rdfs:domain :FieldAssertion ;
+    rdfs:range xsd:anyURI .
+
+:supersedes rdf:type owl:ObjectProperty ;
+    rdfs:label "supersedes" ;
+    skos:definition "The earlier assertion that this one replaces about the same field of the same subject: a person's correction of a model's value, or a later value after a not-found."@en ;
+    rdfs:comment "It takes effect when this assertion is accepted: until then the earlier one stays in force, and an accepted assertion replaces every one it supersedes, directly or through others. The earlier one stays as a record. Explicit, so a query does not depend on timestamps." ;
+    rdfs:domain :FieldAssertion ;
+    rdfs:range :FieldAssertion ;
+    skos:closeMatch prov:wasRevisionOf .

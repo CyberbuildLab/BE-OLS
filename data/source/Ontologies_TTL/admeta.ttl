@@ -1,0 +1,855 @@
+@prefix : <https://w3id.org/adiro/adiro_drawing_metadata#> .
+@base <https://w3id.org/adiro/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix vann: <http://purl.org/vocab/vann/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix img: <https://w3id.org/adiro/adiro_drawing_metadata/exampleImage/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix adprov: <https://w3id.org/adiro/adiro_provenance#> .
+@prefix adgeom: <https://w3id.org/adiro/adiro_geometry#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix adsym: <https://w3id.org/adiro/adiro_drawing_symbology#> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+
+#################################################################
+#    Ontology
+#################################################################
+
+<https://w3id.org/adiro/adiro_drawing_metadata> rdf:type owl:Ontology ;
+    rdfs:label "ADIRO Drawing Metadata Ontology" ;
+    rdfs:comment "The core drawing vocabulary. It describes the structure of a drawing: its layouts, title block, revisions, and the fields read from them. It imports the provenance module (which also holds the file, the page and the agents) and the geometry module (where a title block's region is located), and the discipline modules build on it." ;
+    dcterms:title "ADIRO Drawing Metadata Ontology" ;
+    vann:preferredNamespacePrefix "admeta" ;
+    vann:preferredNamespaceUri "https://w3id.org/adiro/adiro_drawing_metadata#"^^xsd:anyURI ;
+    dcterms:issued "2026-10-21"^^xsd:date ;
+    dcterms:modified "2026-11-30"^^xsd:date ;
+    dcterms:description "The core drawing vocabulary. It describes the structure of a drawing: its layouts, title block, revisions, and the fields read from them. It imports the provenance module (which also holds the file, the page and the agents) and the geometry module (where a title block's region is located), and the discipline modules build on it." ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dcterms:creator "Buro Happold — Machine Learning R&D" ;
+    dcterms:publisher "Buro Happold" ;
+    dcterms:replaces <https://w3id.org/adiro/aec_drawing_metadata> ;
+    owl:imports <https://w3id.org/adiro/adiro_provenance> ;
+    owl:imports <https://w3id.org/adiro/adiro_geometry> ;
+    owl:priorVersion <https://w3id.org/adiro/aec_drawing_metadata/2.0.0> ;
+    owl:priorVersion <https://w3id.org/adiro/aec_drawing_metadata/3.0.0> ;
+    owl:priorVersion <https://w3id.org/adiro/aec_drawing_metadata/4.0.0> ;
+    owl:priorVersion <https://w3id.org/adiro/aec_drawing_metadata/4.0.1> ;
+    owl:priorVersion <https://w3id.org/adiro/aec_drawing_metadata/5.0.0> ;
+    owl:priorVersion <https://w3id.org/adiro/aec_drawing_metadata/5.0.1> ;
+    owl:priorVersion <https://w3id.org/adiro/aec_drawing_metadata/6.0.0> ;
+    owl:priorVersion <https://w3id.org/adiro/adiro_drawing_metadata/7.0.0> ;
+    owl:priorVersion <https://w3id.org/adiro/adiro_drawing_metadata/7.0.1> ;
+    owl:priorVersion <https://w3id.org/adiro/adiro_drawing_metadata/7.1.0> ;
+    owl:priorVersion <https://w3id.org/adiro/adiro_drawing_metadata/8.0.0> ;
+    owl:versionIRI <https://w3id.org/adiro/adiro_drawing_metadata/8.0.1> ;
+    owl:versionInfo "8.0.1" .
+
+
+#################################################################
+#    Annotation properties
+#################################################################
+
+# FOAF's own definition of depiction is an object property, and OWL 2 DL does not allow one IRI to be both: it is declared
+# here as an annotation property, as the OBO ontologies do, and FOAF is never imported (see docs/contribute/example-images.md).
+foaf:depiction rdf:type owl:AnnotationProperty ;
+    rdfs:label "depiction"@en .
+
+:exampleImage rdf:type owl:AnnotationProperty ;
+    rdfs:label "example image"@en ;
+    rdfs:subPropertyOf foaf:depiction ;
+    rdfs:range xsd:anyURI ;
+    rdfs:comment "Links a class or relationship to an image that shows it. The value is the absolute https IRI of an image file in the module's exampleImage folder (https://w3id.org/adiro/<module>/exampleImage/<LocalName>_NN.<ext>, NN being the two-digit order starting at 01). Carries no reasoning weight, but can be used by downstream consumers like machine-learning workflows or annotation tools. How to add an image: see https://w3id.org/adiro/contribute/example-images/"@en .
+
+:isComputerVisionLabel rdf:type owl:AnnotationProperty ;
+    rdfs:label "isComputerVisionLabel" ;
+    rdfs:comment "When true, this class or datatype property can be used as a label by annotators in computer-vision annotation tooling; when false, it cannot. A class label is a shape drawn around what the class depicts (solid contour in the diagram when true, dashed when false). A datatype-property label is a box drawn around the printed text of that field, such as a layout's title; the box belongs to the class that names the property in an owl:onProperty restriction, which is also how the property is reached from that class. Says nothing about other applications: it is named for the application it serves, and another application gets its own pair of annotations. Carries no reasoning weight." ;
+    rdfs:range xsd:boolean .
+
+:isComputerVisionOptionalLabel rdf:type owl:AnnotationProperty ;
+    rdfs:label "isComputerVisionOptionalLabel" ;
+    rdfs:comment "Presentation hint for computer-vision annotation tooling: when true, the class is presented apart from the required labels (on the trailing side of the label panel rather than the default leading side) and may be left out by annotators, for example a discipline picked as an attribute of a drawing rather than drawn as a shape. Independent of isComputerVisionLabel. Named for the application it serves, like isComputerVisionLabel: another application gets its own pair of annotations. Carries no reasoning weight." ;
+    rdfs:range xsd:boolean .
+
+:extractionHint rdf:type owl:AnnotationProperty ;
+    rdfs:label "extraction hint"@en ;
+    rdfs:comment "Free-text guidance for an information-extraction model on where and how a field typically appears on a drawing sheet (adjacent captions, cell grouping, formatting). Consumed by the generated extraction profile, not by reasoning."@en ;
+    rdfs:range xsd:string .
+
+#################################################################
+#    Object Properties — Generic top-level
+#################################################################
+
+:contains rdf:type owl:ObjectProperty;
+    rdfs:label "contains";
+    rdfs:comment "Direct containment: indicates physical containment of something within a parent thing (e.g. object in a box), or the containment of a text part within a text expression (e.g. a sheet-identifier mention inside an inline reference). Min cardinality 0 by default (can contain).";
+    rdfs:range owl:Thing;
+    rdfs:domain owl:Thing.
+
+:hasProperty rdf:type owl:ObjectProperty;
+    rdfs:label "hasProperty";
+    rdfs:comment "Subject is characterised by a property, or quality. Used for example to indicate qualitative things like 'it is vertical' or 'it has a colour blue'.";
+    rdfs:range owl:Thing;
+    rdfs:domain owl:Thing.
+
+:hasOrientation rdf:type owl:ObjectProperty;
+    rdfs:label "hasOrientation";
+    rdfs:comment "Orientation value for layouts where orientation is applicable.";
+    rdfs:range :OrientationValue;
+    rdfs:domain [ rdf:type owl:Class ; owl:unionOf ( :Section :Detail ) ] .
+
+#################################################################
+#    Object Properties — UC-01 named subproperties
+#################################################################
+
+:hasLayout rdf:type owl:ObjectProperty ;
+    rdfs:label "hasLayout" ;
+    rdfs:comment "Named containment: a DrawingSheet contains one or more Layouts." ;
+    rdfs:subPropertyOf :contains ;
+    rdfs:domain :DrawingSheet ;
+    rdfs:range :Layout .
+
+:hasLayoutContentType rdf:type owl:ObjectProperty ;
+    rdfs:label "hasLayoutContentType" ;
+    rdfs:comment "Named characterisation: a Layout has exactly one LayoutContentType." ;
+    rdfs:subPropertyOf :hasProperty ;
+    rdfs:domain :Layout ;
+    rdfs:range :LayoutContentType .
+
+:hasRevision rdf:type owl:ObjectProperty ;
+    rdfs:label "hasRevision" ;
+    rdfs:comment "A DrawingSheet compositionally contains its DrawingRevisions. To navigate from a revision back to its sheet, use the SPARQL inverse path ^admeta:hasRevision - ADIRO declares no named inverse properties and no owl:inverseOf axioms (see GitHub issue #21)." ;
+    rdfs:subPropertyOf :contains ;
+    rdfs:domain :DrawingSheet ;
+    rdfs:range :DrawingRevision .
+
+:belongsToProject rdf:type owl:ObjectProperty ;
+    rdfs:label "belongsToProject" ;
+    rdfs:comment "Associates a DrawingSheet with the Project it belongs to." ;
+    rdfs:domain :DrawingSheet ;
+    rdfs:range :Project .
+
+:belongsToPackage rdf:type owl:ObjectProperty ;
+    rdfs:label "belongsToPackage" ;
+    rdfs:comment "Associates a DrawingSheet with the DrawingPackage it belongs to." ;
+    rdfs:domain :DrawingSheet ;
+    rdfs:range :DrawingPackage .
+
+:isAuthoredBy rdf:type owl:ObjectProperty ;
+    rdfs:label "isAuthoredBy" ;
+    rdfs:comment "The Person who authored a drawing or a revision of it. On a DrawingSheet it is the person the drawing names as having drawn it; on a DrawingRevision it is the person who authored that revision, who can differ from the one named for the drawing. A drawing that records no author of its own is read as authored by the authors of its revisions (the property path isAuthoredBy | hasRevision/isAuthoredBy); this is a reading convention, not an entailment, so a drawing that records its own author keeps just that author. No cardinality: a drawing may name several people and an extraction may find none, so a drawing with no recorded person is reported by a data-validation check, not by an OWL axiom (see GitHub issue #179)." ;
+    rdfs:domain [ rdf:type owl:Class ; owl:unionOf ( :DrawingSheet :DrawingRevision ) ] ;
+    rdfs:range adprov:Person .
+
+:isCheckedBy rdf:type owl:ObjectProperty ;
+    rdfs:label "isCheckedBy" ;
+    rdfs:comment "The Person who checked a drawing or a revision of it. On a DrawingSheet it is the person the drawing names as having checked it; on a DrawingRevision it is the person who checked that revision, who can differ from the one named for the drawing. No cardinality: a drawing may name several people and an extraction may find none, so a drawing with no recorded person is reported by a data-validation check, not by an OWL axiom (see GitHub issue #179)." ;
+    rdfs:domain [ rdf:type owl:Class ; owl:unionOf ( :DrawingSheet :DrawingRevision ) ] ;
+    rdfs:range adprov:Person .
+
+:isApprovedBy rdf:type owl:ObjectProperty ;
+    rdfs:label "isApprovedBy" ;
+    rdfs:comment "The Person who approved a drawing or a revision of it. On a DrawingSheet it is the person the drawing names as having approved it; on a DrawingRevision it is the person who approved that revision, who can differ from the one named for the drawing. No cardinality: a drawing may name several people and an extraction may find none, so a drawing with no recorded person is reported by a data-validation check, not by an OWL axiom (see GitHub issue #179)." ;
+    rdfs:domain [ rdf:type owl:Class ; owl:unionOf ( :DrawingSheet :DrawingRevision ) ] ;
+    rdfs:range adprov:Person .
+
+:hasStatusCode rdf:type owl:ObjectProperty ;
+    rdfs:label "hasStatusCode" ;
+    rdfs:comment "The controlled-vocabulary StatusCode assigned to a DrawingRevision." ;
+    rdfs:subPropertyOf :hasProperty ;
+    rdfs:domain :DrawingRevision ;
+    rdfs:range :StatusCode .
+
+#################################################################
+#    Object Properties — title-block assertions
+#
+#    NAMING — asserts<Thing>, not has<Thing>. A title block states a
+#    CLAIM, not a verified fact, and the property name is the cheapest
+#    place to make that visible at every call site. It carries real
+#    weight here: assertsClient (a claim read off a printed region) and
+#    isCheckedBy (a fact about a drawing or a revision) sit in the same namespace,
+#    so the verb is the only thing distinguishing them.
+#################################################################
+
+:assertsMetadataFor rdf:type owl:ObjectProperty ;
+    rdfs:label "asserts metadata for"@en ;
+    rdfs:domain :Titleblock ;
+    rdfs:range :DrawingSheet ;
+    rdfs:comment "Links a titleblock region to the drawing sheet whose metadata it asserts. Range is DrawingSheet rather than a separate Document class: the sheet is the unit UC-01 established as searchable, and introducing a competing Document class would deepen an unresolved placement question rather than settle it."@en ;
+    :extractionHint "Not extracted. Asserted by the pipeline when a titleblock region is detected on a sheet."@en .
+
+:assertsClient rdf:type owl:ObjectProperty ;
+    rdfs:label "asserts client"@en ;
+    rdfs:domain :Titleblock ;
+    rdfs:range adprov:Organisation ;
+    rdfs:comment "The organisation commissioning the work — the client or employer — as named by this title block. Universal on AEC title blocks and absent from ISO 7200, which provides only a legal-owner field. Distinct from assertsOriginator, which names the organisation that produced the sheet: on an in-house drawing both may print the same name, so the distinction is carried by the property, not by the value."@en ;
+    skos:altLabel "client"@en, "employer"@en, "for"@en,
+                  "Bauherr"@de, "Auftraggeber"@de ;
+    :extractionHint "Often the most prominent organisation name on the sheet, sometimes a logo rather than text. Frequently in its own cell above or beside the originator's block."@en .
+
+:assertsProject rdf:type owl:ObjectProperty ;
+    rdfs:label "assertsProject" ;
+    rdfs:domain :Titleblock ;
+    rdfs:range :Project ;
+    rdfs:comment "The project this title block names: a claim read off the printed region, like assertsClient. The fact that a drawing is filed under a project is belongsToProject; the two can differ (a drawing filed under another project than its title block names), and the difference is what a query can report." ;
+    skos:altLabel "project"@en, "Projekt"@de, "Bauvorhaben"@de ;
+    :extractionHint "The project cell of the title block, a name, a number or both; the same project is named on every drawing of the project."@en .
+
+:assertsPackage rdf:type owl:ObjectProperty ;
+    rdfs:label "assertsPackage" ;
+    rdfs:domain :Titleblock ;
+    rdfs:range :DrawingPackage ;
+    rdfs:comment "The drawing package this title block names, when it names one: a claim read off the printed region, like assertsProject. Optional: a title block may or may not name a package, so there is no cardinality. The fact that a drawing is filed in a package is belongsToPackage; the two can differ, and the difference is what a query can report." ;
+    skos:altLabel "package"@en, "volume"@en, "submission"@en, "Paket"@de ;
+    :extractionHint "Present on some title blocks only: a package, volume or submission cell, often next to the project. Do not invent one when the cell is absent."@en .
+
+:assertsRevision rdf:type owl:ObjectProperty ;
+    rdfs:label "assertsRevision" ;
+    rdfs:domain :RevisionTable ;
+    rdfs:range :DrawingRevision ;
+    rdfs:comment "A revision that this revision table lists: a claim read off the printed table, one link per row, so a table listing revisions A, B and C asserts three. It does not say which revision is the latest, and it does not replace hasRevision, which states that a drawing has the revision; assertsRevision records which printed table a revision was read from. Reach the table from a revision with the inverse path ^assertsRevision." ;
+    :extractionHint "One assertion per row of the table. Do not infer the latest revision from the order of the rows: it differs between drawings."@en .
+
+:assertsOriginator rdf:type owl:ObjectProperty ;
+    rdfs:label "asserts originator"@en ;
+    rdfs:domain :Titleblock ;
+    rdfs:range adprov:Organisation ;
+    rdfs:comment "The organisation that produced the drawing — the originator in ISO 19650-2 terms, and one segment of the information-container identifier. This is the practice or consultancy whose name and logo appear as author of the sheet. Distinct from assertsClient, which names who commissioned the work."@en ;
+    skos:altLabel "originator"@en, "drawn by (company)"@en, "consultant"@en,
+                  "Planverfasser"@de, "Verfasser"@de ;
+    :extractionHint "Usually the organisation whose logo sits in or beside the title block, and whose code appears in the drawing-number originator segment."@en .
+
+#################################################################
+#    Datatype Properties — existing
+#################################################################
+
+:refersToDrawingId rdf:type owl:DatatypeProperty;
+    rdfs:label "refersToDrawingId";
+    rdfs:comment "References another Drawing by using a drawing identifier, like a drawing number.";
+    rdfs:range xsd:string;
+    rdfs:domain :TextualNote.
+
+#################################################################
+#    Datatype Properties — DrawingSheet identity (UC-01)
+#################################################################
+
+:drawingIdentifier rdf:type owl:DatatypeProperty ;
+    rdfs:label "drawingIdentifier" ;
+    rdfs:comment "Sheet-level identifier, e.g. 'ST-201'. Also known as 'drawing number'." ;
+    rdfs:domain :DrawingSheet ;
+    rdfs:range xsd:string ;
+    :isComputerVisionLabel "true"^^xsd:boolean .
+
+:drawingTitle rdf:type owl:DatatypeProperty ;
+    rdfs:label "drawingTitle" ;
+    rdfs:comment "Title of the drawing sheet." ;
+    rdfs:domain :DrawingSheet ;
+    rdfs:range xsd:string ;
+    :isComputerVisionLabel "true"^^xsd:boolean .
+
+:hasScale rdf:type owl:DatatypeProperty ;
+    rdfs:label "hasScale" ;
+    rdfs:comment "Scale notation, e.g. '1:50'. Applies to a DrawingSheet where one scale governs the whole sheet, and to a Layout where the sheet carries several drawings at different scales — a detail at 1:5 beside a plan at 1:100 is ordinary. Where a Layout carries its own value it is the more specific one and describes that drawing; the sheet-level value, where both are present, is the sheet's nominal or predominant scale rather than a claim about every layout on it." ;
+    rdfs:domain [ rdf:type owl:Class ; owl:unionOf ( :DrawingSheet :Layout ) ] ;
+    rdfs:range xsd:string .
+
+:drawingScale rdf:type owl:DatatypeProperty ;
+    rdfs:label "drawingScale" ;
+    rdfs:comment "The scale of a DrawingSheet as a whole, e.g. '1:50', or a note such as 'NTS' or 'As shown'. It is most often printed in the title block, and can also appear in a general note or another area outside any layout. It is the sheet's nominal or predominant scale, not a claim about every layout on it: where a Layout prints its own scale, that layoutScale is the more specific value for that drawing. A layout's scale is not copied into drawingScale, because a sheet can gain layouts and the scale of one of them would then no longer describe the sheet. A sub-property of hasScale, so every drawingScale value is also a hasScale value of the sheet." ;
+    rdfs:subPropertyOf :hasScale ;
+    rdfs:domain :DrawingSheet ;
+    rdfs:range xsd:string ;
+    :extractionHint "Most often read from the title block, in the cell captioned 'Scale' (German 'Maßstab'), sometimes given together with the sheet size ('1:50 @ A1'). It can also be printed in a general note or another area outside any layout (for example 'ALL DRAWINGS 1:50 UNLESS NOTED'); decide from the context that it applies to the sheet as a whole. Capture only the scale ('1:50'); where it prints 'NTS' or 'As shown' instead of a ratio, capture that verbatim. A scale printed beside an individual drawing is that layout's layoutScale, not this, and is not repeated here."@en ;
+    :isComputerVisionLabel "true"^^xsd:boolean .
+
+:sheetSize rdf:type owl:DatatypeProperty ;
+    rdfs:label "sheetSize" ;
+    rdfs:comment "Sheet size designation, e.g. 'A1', 'A0'. Named for the sheet of paper, which has a size; the printed fields of the drawing itself say 'drawing' (drawingIdentifier, drawingTitle, drawingScale). 'Drawing size' is a synonym of this term, not a second term." ;
+    rdfs:domain :DrawingSheet ;
+    rdfs:range xsd:string ;
+    skos:altLabel "drawing size"@en .
+
+#################################################################
+#    Datatype Properties — Layout identity (UC-03 dependency)
+#################################################################
+
+:layoutIdentifier rdf:type owl:DatatypeProperty ;
+    rdfs:label "layoutIdentifier" ;
+    rdfs:comment "Identifier for a Layout within its parent DrawingSheet. Also known as 'layout number'. Typically a small integer or letter ('1', '2', 'A')." ;
+    rdfs:domain :Layout ;
+    rdfs:range xsd:string ;
+    :isComputerVisionLabel "true"^^xsd:boolean .
+
+:layoutTitle rdf:type owl:DatatypeProperty ;
+    rdfs:label "layoutTitle" ;
+    rdfs:comment "The caption naming an individual Layout, distinct from the sheet-level drawingTitle. A sheet routinely carries several drawings — details, sections, plans at different scales — each with its own printed title such as 'Mullion Head Detail' or 'Ground Floor Plan'. Pairs with layoutIdentifier as title-to-number: the identifier says which layout, this says what it depicts." ;
+    rdfs:domain :Layout ;
+    rdfs:range xsd:string ;
+    skos:altLabel "drawing title"@en, "detail title"@en, "view title"@en,
+                  "Zeichnungstitel"@de ;
+    :extractionHint "Printed adjacent to its layout rather than in the title block — usually directly beneath or above the drawing, often with the layout number and scale in the same caption line ('3  MULLION HEAD  1:5'). Capture only the descriptive part: that caption decomposes across three properties on the same Layout — layoutIdentifier '3', layoutTitle 'MULLION HEAD', layoutScale '1:5'. Do not confuse with drawingTitle, which is the single sheet-level title inside the title block."@en ;
+    :isComputerVisionLabel "true"^^xsd:boolean .
+
+:layoutScale rdf:type owl:DatatypeProperty ;
+    rdfs:label "layoutScale" ;
+    rdfs:comment "The scale printed in an individual Layout's own caption, e.g. '1:5' for a detail on a sheet whose plan is drawn at 1:100, or a note such as 'NTS' or 'As shown'. Where a Layout carries one, it is the more specific value and describes that drawing; the sheet-level drawingScale is only the sheet's nominal scale. Where a Layout prints no scale, no layoutScale is recorded: it is left empty, not filled from the sheet. A sub-property of hasScale, so every layoutScale value is also a hasScale value of the layout." ;
+    rdfs:subPropertyOf :hasScale ;
+    rdfs:domain :Layout ;
+    rdfs:range xsd:string ;
+    :extractionHint "Printed beside its layout rather than in the title block, usually at the end of the caption line after the title ('3  MULLION HEAD  1:5') or on a line beneath it ('SCALE 1:5'). Capture only the scale: that caption decomposes across three properties on the same Layout — layoutIdentifier '3', layoutTitle 'MULLION HEAD', layoutScale '1:5'. Where the caption prints 'NTS' or 'As shown' instead of a ratio, capture that verbatim; where it prints no scale, record nothing. Do not confuse with drawingScale, the scale of the sheet as a whole, and do not repeat this value there."@en ;
+    :isComputerVisionLabel "true"^^xsd:boolean .
+
+#################################################################
+#    Datatype Properties — UC-01 extension classes
+#################################################################
+
+:revisionCode rdf:type owl:DatatypeProperty ;
+    rdfs:label "revisionCode" ;
+    rdfs:comment "The code identifying a specific revision, e.g. 'A', 'B', 'P01'." ;
+    rdfs:domain :DrawingRevision ;
+    rdfs:range xsd:string .
+
+:issueDate rdf:type owl:DatatypeProperty ;
+    rdfs:label "issueDate" ;
+    rdfs:comment "The date a drawing or a revision of it was issued. On a DrawingSheet it is the date the title block prints for the drawing (the date of its current issue); on a DrawingRevision it is the date that revision was issued. It is also the date authored: ADIRO has no separate authoring-date property." ;
+    skos:altLabel "date authored"@en ;
+    rdfs:domain [ rdf:type owl:Class ; owl:unionOf ( :DrawingSheet :DrawingRevision ) ] ;
+    rdfs:range xsd:date .
+
+:personName rdf:type owl:DatatypeProperty ;
+    rdfs:label "personName" ;
+    rdfs:comment "Name of the person." ;
+    rdfs:domain adprov:Person ;
+    rdfs:range xsd:string .
+
+:projectName rdf:type owl:DatatypeProperty ;
+    rdfs:label "projectName" ;
+    rdfs:comment "Name of the project." ;
+    rdfs:domain :Project ;
+    rdfs:range xsd:string .
+
+:projectNumber rdf:type owl:DatatypeProperty ;
+    rdfs:label "projectNumber" ;
+    rdfs:comment "Project number." ;
+    rdfs:domain :Project ;
+    rdfs:range xsd:string .
+
+:packageName rdf:type owl:DatatypeProperty ;
+    rdfs:label "packageName" ;
+    rdfs:comment "Name of the drawing package." ;
+    rdfs:domain :DrawingPackage ;
+    rdfs:range xsd:string .
+
+:statusLabel rdf:type owl:DatatypeProperty ;
+    rdfs:label "statusLabel" ;
+    rdfs:comment "Display label for the status code, e.g. 'IFC', 'IFR', 'AFC'." ;
+    rdfs:domain :StatusCode ;
+    rdfs:range xsd:string .
+
+#################################################################
+#    Datatype Properties — title-block assertions
+#    See the object-property section above for the asserts- naming
+#    rationale.
+#################################################################
+
+:organisationName rdf:type owl:DatatypeProperty ;
+    rdfs:label "organisationName" ;
+    rdfs:domain adprov:Organisation ;
+    rdfs:range xsd:string ;
+    rdfs:comment "The name of an organisation as printed. Parallels personName. Verbatim: not normalised, expanded or translated at extraction time."@en ;
+    :extractionHint "Transcribe exactly as printed, including any legal suffix."@en .
+
+:assertsCrossReferenceNumber rdf:type owl:DatatypeProperty ;
+    rdfs:label "assertsCrossReferenceNumber" ;
+    rdfs:domain :Titleblock ;
+    rdfs:range xsd:string ;
+    rdfs:comment "A second (or third) identifier the title block prints for the same sheet, issued by a system other than the one drawingIdentifier is read from — a design-team-internal number, a client/EDMS document number, or a sketch/site-advice reference. Stored whole and verbatim, not parsed into segments; which system issued it is not modelled as a controlled vocabulary here, so that distinction is carried by extractionHint only."@en ;
+    skos:altLabel "SA/SK No."@en, "sketch number"@en, "EDMS document number"@en,
+                  "design team drawing number"@en, "client reference number"@en ;
+    :extractionHint "A second coded number near or below the primary drawing number, often prefixed by the issuing system's initials (e.g. a sketch/site-advice code, or an EDMS platform's own document ID). Do not conflate with drawingIdentifier — capture only when a sheet prints more than one numbering system."@en .
+
+#################################################################
+#    Classes — MetadataContainer and supporting visual regions
+#################################################################
+
+:MetadataContainer rdf:type owl:Class;
+    rdfs:subClassOf [ rdf:type owl:Restriction ; owl:onProperty adgeom:hasBoundingBox ; owl:minQualifiedCardinality "0"^^xsd:nonNegativeInteger ; owl:onClass adgeom:BoundingBox ];
+    rdfs:label "MetadataContainer";
+    rdfs:comment "Supporting visual region on a drawing sheet (titleblock, legend, etc.). Renamed from :Metadata to avoid confusion with semantic metadata properties on DrawingSheet. Every container (the title block, a revision table, a legend, a key plan, a note) may carry a BoundingBox, its region on the page, which what is read from it is located by (adgeom:hasBoundingBox); each subclass inherits this.";
+    :isComputerVisionLabel "false"^^xsd:boolean.
+
+:Titleblock rdf:type owl:Class;
+    rdfs:subClassOf :MetadataContainer,
+        [ rdf:type owl:Restriction ; owl:onProperty :contains ; owl:minQualifiedCardinality "0"^^xsd:nonNegativeInteger ; owl:onClass :KeyPlan ],
+        [ rdf:type owl:Restriction ; owl:onProperty :contains ; owl:minQualifiedCardinality "0"^^xsd:nonNegativeInteger ; owl:onClass :Legend ],
+        [ rdf:type owl:Restriction ; owl:onProperty :contains ; owl:minQualifiedCardinality "0"^^xsd:nonNegativeInteger ; owl:onClass :RevisionTable ];
+    rdfs:label "Titleblock";
+    rdfs:comment "Titleblock containing information about the drawing, for example project name, drawing title, drawing number, etc. May itself contain a KeyPlan, Legend or RevisionTable, which are commonly printed inside the title-block strip rather than standing alone on the page; all three are optional, and each may alternatively be contained directly by the DrawingSheet.";
+    :exampleImage img:Titleblock_01.png ;
+    :exampleImage img:Titleblock_02.png ;
+    :isComputerVisionLabel "true"^^xsd:boolean.
+
+:RevisionTable rdf:type owl:Class;
+    rdfs:subClassOf :MetadataContainer;
+    rdfs:label "Revision table";
+    rdfs:comment "A table recording the documented change history of the drawing sheet, with columns for revision number, date, and description of each amendment." ;
+    :exampleImage img:RevisionTable_01.png ;
+    :isComputerVisionLabel "true"^^xsd:boolean.
+
+:Legend rdf:type owl:Class;
+    rdfs:subClassOf :MetadataContainer;
+    rdfs:label "Legend";
+    rdfs:comment "A legend containing mapping information between symbols and a text signifier.";
+    :exampleImage img:Legend_01.png ;
+    :isComputerVisionLabel "true"^^xsd:boolean.
+
+:KeyPlan rdf:type owl:Class;
+    rdfs:subClassOf :MetadataContainer;
+    rdfs:label "Key Plan";
+    rdfs:comment "A small locator diagram on a drawing sheet showing where the sheet's subject sits within the wider building or site, typically with the relevant area hatched or outlined. A graphical region rather than a text field: its value is the diagram, so it is modelled here as a detectable region alongside Legend and RevisionTable, not as an asserted title-block property. Contained either by a Titleblock, where it is printed inside the title-block strip, or directly by a DrawingSheet where it stands alone on the page; both placements occur and both are optional." ;
+    :exampleImage img:KeyPlan_01.png ;
+    :isComputerVisionLabel "true"^^xsd:boolean.
+
+:Note rdf:type owl:Class;
+    rdfs:subClassOf :MetadataContainer;
+    rdfs:label "Note";
+    rdfs:comment "Superclass for annotations on a drawing sheet that are not part of the drawing geometry, including textual notes and images." ;
+    :isComputerVisionLabel "true"^^xsd:boolean.
+
+:TextualNote rdf:type owl:Class;
+    rdfs:subClassOf :Note;
+    rdfs:label "Text";
+    rdfs:comment "A free-form block of text, such as numbered lists or paragraphs, containing general requirements, assumptions, or keyed notes that apply to the drawing." ;
+    :exampleImage img:TextualNote_01.png ;
+    :isComputerVisionLabel "true"^^xsd:boolean.
+
+:Image rdf:type owl:Class;
+    rdfs:subClassOf :Note;
+    rdfs:label "Image";
+    rdfs:comment "An image embedded within a note region on a drawing sheet.";
+    :isComputerVisionLabel "true"^^xsd:boolean.
+
+#################################################################
+#    Classes — Drawing structure
+#################################################################
+
+:DrawingSheet rdf:type owl:Class ;
+    rdfs:subClassOf
+        [ rdf:type owl:Restriction ; owl:onProperty :contains ; owl:minQualifiedCardinality "0"^^xsd:nonNegativeInteger ; owl:onClass :Note ],
+        [ rdf:type owl:Restriction ; owl:onProperty :contains ; owl:minQualifiedCardinality "0"^^xsd:nonNegativeInteger ; owl:onClass :Legend ],
+        [ rdf:type owl:Restriction ; owl:onProperty :contains ; owl:minQualifiedCardinality "0"^^xsd:nonNegativeInteger ; owl:onClass :KeyPlan ],
+        [ rdf:type owl:Restriction ; owl:onProperty :contains ; owl:minQualifiedCardinality "0"^^xsd:nonNegativeInteger ; owl:onClass :RevisionTable ],
+        [ rdf:type owl:Restriction ; owl:onProperty :contains ; owl:onClass :Titleblock ; owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ],
+        [ rdf:type owl:Restriction ; owl:onProperty :contains ; owl:minQualifiedCardinality "1"^^xsd:nonNegativeInteger ; owl:onClass :Layout ],
+        [ rdf:type owl:Restriction ; owl:onProperty :drawingIdentifier ; owl:minQualifiedCardinality "0"^^xsd:nonNegativeInteger ; owl:onDataRange xsd:string ],
+        [ rdf:type owl:Restriction ; owl:onProperty :drawingTitle ; owl:minQualifiedCardinality "0"^^xsd:nonNegativeInteger ; owl:onDataRange xsd:string ],
+        [ rdf:type owl:Restriction ; owl:onProperty :drawingScale ; owl:minQualifiedCardinality "0"^^xsd:nonNegativeInteger ; owl:onDataRange xsd:string ];
+    rdfs:label "Drawing Sheet" ;
+    rdfs:comment "Top-level container for a drawing. Contains Layout(s)." ;
+    :exampleImage img:DrawingSheet_01.png ;
+    :exampleImage img:DrawingSheet_02.png ;
+    :exampleImage img:DrawingSheet_03.png ;
+    :isComputerVisionLabel false.
+
+:isOnPage rdf:type owl:ObjectProperty ;
+    rdfs:label "isOnPage" ;
+    rdfs:comment "The page of a file that a drawing is on (an adprov:FilePage). One drawing can be on a page of several files (the PDF export, a scan, an earlier version) and one file holds many drawings, so the page belongs to this link, not to the drawing and not to the file. The coordinate frames that read the page are reached with the inverse path ^describesPage of adiro_geometry (ADIRO declares no named inverse properties)." ;
+    rdfs:domain :DrawingSheet ;
+    rdfs:range adprov:FilePage .
+
+:Layout rdf:type owl:Class ;
+    rdfs:subClassOf
+        [ rdf:type owl:Restriction ; owl:onProperty :contains ; owl:minQualifiedCardinality "0"^^xsd:nonNegativeInteger ; owl:onClass :DrawingElement ],
+        [ rdf:type owl:Restriction ; owl:onProperty :hasProperty ; owl:onClass :LayoutContentType ; owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ],
+        [ rdf:type owl:Restriction ; owl:onProperty :layoutIdentifier ; owl:minQualifiedCardinality "0"^^xsd:nonNegativeInteger ; owl:onDataRange xsd:string ],
+        [ rdf:type owl:Restriction ; owl:onProperty :layoutTitle ; owl:minQualifiedCardinality "0"^^xsd:nonNegativeInteger ; owl:onDataRange xsd:string ],
+        [ rdf:type owl:Restriction ; owl:onProperty :layoutScale ; owl:minQualifiedCardinality "0"^^xsd:nonNegativeInteger ; owl:onDataRange xsd:string ],
+        [ rdf:type owl:Restriction ; owl:onProperty adgeom:hasBoundingBox ; owl:minQualifiedCardinality "0"^^xsd:nonNegativeInteger ; owl:onClass adgeom:BoundingBox ];
+    rdfs:label "Layout" ;
+    rdfs:comment "Drawing layout - contained by DrawingSheet. Contains DrawingElement(s), annotations, drawing type, and content. It may carry a BoundingBox, its region on the page (adgeom:hasBoundingBox)." ;
+    :exampleImage img:Layout_02.png ;
+    :exampleImage img:Layout_03.png ;
+    :exampleImage img:Layout_04.png ;
+    :isComputerVisionLabel true.
+
+#################################################################
+#    Classes — Layout content types
+#################################################################
+
+:LayoutContentType rdf:type owl:Class;
+    rdfs:label "Layout content type";
+    rdfs:comment "Type of content included in a layout.";
+    :isComputerVisionLabel "false"^^xsd:boolean.
+
+:Plan rdf:type owl:Class;
+    rdfs:subClassOf :LayoutContentType;
+    rdfs:label "Plan";
+    rdfs:comment "A horizontal cut through a building viewed from above, showing the arrangement of spaces, walls, doors, and openings at a given floor level." ;
+    :exampleImage img:Plan_01.png ;
+    :isComputerVisionLabel "true"^^xsd:boolean.
+
+:Section rdf:type owl:Class;
+    rdfs:subClassOf :LayoutContentType,
+        [ rdf:type owl:Restriction ; owl:onProperty :hasOrientation ; owl:onClass :OrientationValue ; owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ];
+    rdfs:label "Section";
+    rdfs:comment "Section drawing. Has a required property of orientation, which can be vertical or horizontal.";
+    :exampleImage img:Section_01.png ;
+    :isComputerVisionLabel "true"^^xsd:boolean.
+
+:Elevation rdf:type owl:Class;
+    rdfs:subClassOf :LayoutContentType;
+    rdfs:label "Elevation";
+    rdfs:comment "A flat, frontal orthographic view of a building facade or interior face, showing surface appearance, window positions, and heights without revealing internal construction." ;
+    :exampleImage img:Elevation_01.png ;
+    :isComputerVisionLabel "true"^^xsd:boolean.
+
+:Detail rdf:type owl:Class ;
+    rdfs:subClassOf :LayoutContentType,
+    [ rdf:type owl:Restriction ; owl:onProperty :hasOrientation ; owl:onClass :OrientationValue ; owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ];
+    rdfs:label "Detail" ;
+    rdfs:comment "A large-scale zoomed-in drawing of a specific construction assembly or connection, showing how individual components fit together with dense material callouts and dimensions. Can be vertical or horizontal." ;
+    :exampleImage img:Detail_01.png ;
+    :isComputerVisionLabel true .
+
+:Table rdf:type owl:Class;
+    rdfs:label "Table";
+    rdfs:subClassOf :LayoutContentType;
+    rdfs:comment "A table containing structured information, for example a schedule of elements.";
+    :exampleImage img:Table_01.png ;
+    :isComputerVisionLabel "true"^^xsd:boolean.
+
+:Perspective rdf:type owl:Class;
+    rdfs:subClassOf :LayoutContentType;
+    rdfs:label "Perspective";
+    rdfs:comment "A three-dimensional pictorial view of a building or assembly showing depth and spatial relationships, used where orthographic drawings cannot convey form." ;
+    :exampleImage img:Perspective_01.png ;
+    :isComputerVisionLabel "true"^^xsd:boolean.
+
+#################################################################
+#    Classes — Orientation
+#################################################################
+
+:OrientationValue rdf:type owl:Class ;
+    rdfs:label "Orientation" ;
+    rdfs:comment "Enumerated orientation values used with hasOrientation." ;
+    owl:oneOf ( :Undefined :Horizontal :Vertical ) ;
+    :isComputerVisionLabel "false"^^xsd:boolean.
+
+:Undefined rdf:type owl:NamedIndividual, :OrientationValue ;
+    rdfs:label "Undefined" ;
+    rdfs:comment "Orientation not specified." ;
+    :isComputerVisionLabel "true"^^xsd:boolean.
+
+:Horizontal rdf:type owl:NamedIndividual, :OrientationValue ;
+    rdfs:label "Horizontal" ;
+    rdfs:comment "Horizontal orientation." ;
+    :isComputerVisionLabel "true"^^xsd:boolean.
+
+:Vertical rdf:type owl:NamedIndividual, :OrientationValue ;
+    rdfs:label "Vertical" ;
+    rdfs:comment "Vertical orientation." ;
+    :isComputerVisionLabel "true"^^xsd:boolean.
+
+#################################################################
+#    Classes — Drawing elements
+#################################################################
+
+:DrawingElement rdf:type owl:Class;
+    rdfs:subClassOf [ rdf:type owl:Restriction ; owl:onProperty adgeom:hasBoundingBox ; owl:minQualifiedCardinality "0"^^xsd:nonNegativeInteger ; owl:onClass adgeom:BoundingBox ];
+    rdfs:comment "Element depicted on a drawing. Contained by Layout. Can be a Facade system or Facade component, or other domain-specific symbols, or generic symbols like dimensions, grids, etc. It may carry a BoundingBox, its region on the page (adgeom:hasBoundingBox).";
+    rdfs:label "Drawing element";
+    :isComputerVisionLabel "false"^^xsd:boolean.
+
+#################################################################
+#    Classes — UC-01 extension (semantic entities, not labellable)
+#################################################################
+
+:DrawingRevision rdf:type owl:Class ;
+    rdfs:label "DrawingRevision" ;
+    rdfs:comment "A specific revision of a DrawingSheet. Carries revision-specific metadata: code, issue date, status, and role-differentiated person attribution." ;
+    :isComputerVisionLabel "false"^^xsd:boolean .
+
+:Project rdf:type owl:Class ;
+    rdfs:label "Project" ;
+    rdfs:comment "A project under which DrawingSheets are grouped." ;
+    :isComputerVisionLabel "false"^^xsd:boolean .
+
+# Person and Organisation (and their parent Party) moved to adiro_provenance: a person or an organisation is
+# domain-neutral, and a file's creator needs them too. Neither is a label for the annotation tooling.
+adprov:Person :isComputerVisionLabel "false"^^xsd:boolean .
+adprov:Organisation :isComputerVisionLabel "false"^^xsd:boolean .
+
+:StatusCode rdf:type owl:Class ;
+    rdfs:label "StatusCode" ;
+    rdfs:comment "Controlled-vocabulary status assigned to a DrawingRevision, e.g. IFC (Issued for Construction), IFR (Issued for Review), AFC (Approved for Construction)." ;
+    :isComputerVisionLabel "false"^^xsd:boolean .
+
+:DrawingPackage rdf:type owl:Class ;
+    rdfs:label "DrawingPackage" ;
+    rdfs:comment "A grouping of DrawingSheets within a Project, e.g. a volume or submission package." ;
+    :isComputerVisionLabel "false"^^xsd:boolean .
+
+#################################################################
+#    Title-block field kinds
+#
+#    A field kind (adprov:FieldKind) is a kind of field printed in a title
+#    block (Scale, Client, Drawn By, ...), kept as data: a new field is a new
+#    individual, not a new class or property. Membership of the
+#    TitleblockFieldScheme is what an extraction looks for. Each kind carries
+#    its printed names, the type of its value (adprov:expectedRange) and the
+#    property an accepted value is promoted to (adprov:mapsToFieldProperty).
+#    The assertion model is in adiro_provenance; the rationale is in
+#    Discussion #72.
+#################################################################
+
+:TitleblockFieldScheme rdf:type skos:ConceptScheme ;
+    rdfs:label "Titleblock Field Scheme" ;
+    rdfs:comment "The kinds of field an extraction looks for in a title block, such as the scale, the client or who drew the drawing; each member is an adprov:FieldKind. An extracted value is a FieldAssertion that names its kind (adprov:assertsFieldKind) and the region it was read from (adprov:assertedBy, usually a Titleblock). Once accepted, the value is promoted to the property its kind maps to (adprov:mapsToFieldProperty), whose domain is the class of the subject the value is about, such as Titleblock for assertsClient or Project for projectNumber. The scheme names no class itself: a region and a field kind meet only through assertions." ;
+    skos:scopeNote "Public content. Every name, synonym and example in this scheme is generic: standard AEC field names, their common German equivalents, and example values that identify nothing (scales, status, revision and discipline codes). A name that only one project uses stays outside ADIRO and refers to a field kind by its IRI." ;
+    skos:note "Unique synonyms. Within this scheme, an alternative name (skos:altLabel) in a given language names at most one field kind, so a project's synonym that matches a name of another kind is a real conflict, not an ambiguity in ADIRO. The sentinel UnidentifiedField is not a member, so it is never looked for." .
+
+:ClientField rdf:type skos:Concept , adprov:FieldKind ;
+    rdfs:label "Client Field" ;
+    skos:definition "The party commissioning the works - the organisation the drawing is produced for."@en ;
+    skos:prefLabel "Client"@en , "Auftraggeber"@de ;
+    skos:altLabel "client"@en , "employer"@en , "for"@en , "Bauherr"@de ;
+    skos:inScheme :TitleblockFieldScheme ;
+    adprov:expectedRange adprov:Organisation ;
+    adprov:mapsToFieldProperty :assertsClient .
+
+:OriginatorField rdf:type skos:Concept , adprov:FieldKind ;
+    rdfs:label "Originator Field" ;
+    skos:definition "The organisation that authored/produced the drawing (the consultant or design practice), as distinct from the individual who drew it (see Drawn By Field)."@en ;
+    skos:prefLabel "Originator"@en , "Planverfasser"@de ;
+    skos:altLabel "originator"@en , "consultant"@en , "drawn by (company)"@en ;
+    skos:inScheme :TitleblockFieldScheme ;
+    adprov:expectedRange adprov:Organisation ;
+    adprov:mapsToFieldProperty :assertsOriginator .
+
+:DrawingTitleField rdf:type skos:Concept , adprov:FieldKind ;
+    rdfs:label "Drawing Title Field" ;
+    skos:definition "The descriptive title of the individual drawing or sheet."@en ;
+    skos:prefLabel "Drawing Title"@en , "Zeichnungstitel"@de ;
+    skos:altLabel "Sheet Title"@en , "title"@en , "drawing title"@en , "view title"@en ;
+    skos:inScheme :TitleblockFieldScheme ;
+    adprov:expectedRange xsd:string ;
+    adprov:mapsToFieldProperty :drawingTitle .
+
+:DrawingNumberField rdf:type skos:Concept , adprov:FieldKind ;
+    rdfs:label "Drawing Number Field" ;
+    skos:definition "The identifier assigned to the drawing sheet within its numbering system."@en ;
+    skos:prefLabel "Drawing Number"@en , "Zeichnungsnummer"@de ;
+    skos:altLabel "Drawing No."@en , "drawing number"@en , "Dwg No."@en ;
+    skos:example "ST-201" ;
+    skos:inScheme :TitleblockFieldScheme ;
+    adprov:expectedRange xsd:string ;
+    adprov:mapsToFieldProperty :drawingIdentifier .
+
+:CrossReferenceNumberField rdf:type skos:Concept , adprov:FieldKind ;
+    rdfs:label "Cross Reference Number Field" ;
+    skos:definition "An alternative or external identifier for the drawing - e.g. a client, design-team or document-management-system (EDMS) reference number, distinct from the drawing's own number."@en ;
+    skos:prefLabel "Cross-Reference Number"@en ;
+    skos:altLabel "Alternative Ref. No."@en , "Design Team Drawing Number"@en , "EDMS document number"@en , "client reference number"@en , "SA/SK No."@en ;
+    skos:inScheme :TitleblockFieldScheme ;
+    adprov:expectedRange xsd:string ;
+    adprov:mapsToFieldProperty :assertsCrossReferenceNumber .
+
+:ScaleField rdf:type skos:Concept , adprov:FieldKind ;
+    rdfs:label "Scale Field" ;
+    skos:definition "The drawing scale - a ratio such as 1:50, or a note such as NTS ('not to scale') or 'as shown'."@en ;
+    skos:prefLabel "Scale"@en , "Maßstab"@de ;
+    skos:altLabel "scale"@en , "NTS"@en , "as shown"@en ;
+    skos:example "1:50" , "1:100" , "NTS" ;
+    skos:inScheme :TitleblockFieldScheme ;
+    adprov:expectedRange xsd:string ;
+    adprov:mapsToFieldProperty :drawingScale .
+
+:DrawnByField rdf:type skos:Concept , adprov:FieldKind ;
+    rdfs:label "Drawn By Field" ;
+    skos:definition "The individual who drew/authored the drawing, as distinct from the originating organisation (see Originator Field)."@en ;
+    skos:prefLabel "Drawn By"@en , "Gezeichnet"@de ;
+    skos:altLabel "Author"@en , "drawn"@en , "Verfasser"@de , "Bearb."@de ;
+    skos:inScheme :TitleblockFieldScheme ;
+    adprov:expectedRange adprov:Person ;
+    adprov:mapsToFieldProperty :isAuthoredBy .
+
+:CheckedByField rdf:type skos:Concept , adprov:FieldKind ;
+    rdfs:label "Checked By Field" ;
+    skos:definition "The individual who checked the drawing."@en ;
+    skos:prefLabel "Checked By"@en , "Geprüft"@de ;
+    skos:altLabel "checked"@en , "Gepr."@de ;
+    skos:inScheme :TitleblockFieldScheme ;
+    adprov:expectedRange adprov:Person ;
+    adprov:mapsToFieldProperty :isCheckedBy .
+
+:ApprovedByField rdf:type skos:Concept , adprov:FieldKind ;
+    rdfs:label "Approved By Field" ;
+    skos:definition "The individual who approved/authorised the drawing for issue."@en ;
+    skos:prefLabel "Approved By"@en , "Genehmigt"@de ;
+    skos:altLabel "approved"@en , "authorised"@en ;
+    skos:inScheme :TitleblockFieldScheme ;
+    adprov:expectedRange adprov:Person ;
+    adprov:mapsToFieldProperty :isApprovedBy .
+
+:RevisionCodeField rdf:type skos:Concept , adprov:FieldKind ;
+    rdfs:label "Revision Code Field" ;
+    skos:definition "The revision identifier of the drawing (or its current revision), e.g. 'A', 'P01', '00'."@en ;
+    skos:prefLabel "Revision Code"@en , "Revisionsstand"@de ;
+    skos:altLabel "Rev."@en , "Revision"@en , "Rev"@en , "Index"@de ;
+    skos:example "A" , "P01" , "00" ;
+    skos:inScheme :TitleblockFieldScheme ;
+    adprov:expectedRange xsd:string ;
+    adprov:mapsToFieldProperty :revisionCode .
+
+:IssueDateField rdf:type skos:Concept , adprov:FieldKind ;
+    rdfs:label "Issue Date Field" ;
+    skos:definition "The date the drawing (or its current revision) was issued."@en ;
+    skos:prefLabel "Issue Date"@en , "Datum"@de ;
+    skos:altLabel "Date"@en , "date"@en , "issued"@en ;
+    skos:inScheme :TitleblockFieldScheme ;
+    adprov:expectedRange xsd:date ;
+    adprov:mapsToFieldProperty :issueDate .
+
+:DisciplineField rdf:type skos:Concept , adprov:FieldKind ;
+    rdfs:label "Discipline Field" ;
+    skos:definition "The engineering/design discipline the drawing belongs to, e.g. Architecture, Structures, Mechanical."@en ;
+    skos:prefLabel "Discipline"@en , "Fachbereich"@de ;
+    skos:altLabel "discipline"@en , "Gewerk"@de ;
+    skos:example "A" , "S" , "M" ;
+    skos:inScheme :TitleblockFieldScheme ;
+    adprov:expectedRange xsd:string ;
+    rdfs:comment "No dedicated ADIRO property yet (no mapsToFieldProperty); a candidate to model - possibly reusing adiro_discipline_core:Discipline - tracked with the wider title-block relationship work (GitHub issue #69)." .
+
+:ProjectTitleField rdf:type skos:Concept , adprov:FieldKind ;
+    rdfs:label "Project Title Field" ;
+    skos:definition "The name of the project the drawing belongs to."@en ;
+    skos:prefLabel "Project Title"@en , "Bauvorhaben"@de ;
+    skos:altLabel "Project"@en , "Projekt"@de ;
+    skos:inScheme :TitleblockFieldScheme ;
+    adprov:expectedRange xsd:string ;
+    adprov:mapsToFieldProperty :projectName .
+
+:ProjectNumberField rdf:type skos:Concept , adprov:FieldKind ;
+    rdfs:label "Project Number Field" ;
+    skos:definition "The number assigned to the project the drawing belongs to."@en ;
+    skos:prefLabel "Project Number"@en , "Projektnummer"@de ;
+    skos:altLabel "Project No."@en , "Proj. No."@en ;
+    skos:inScheme :TitleblockFieldScheme ;
+    adprov:expectedRange xsd:string ;
+    adprov:mapsToFieldProperty :projectNumber .
+
+:SheetSizeField rdf:type skos:Concept , adprov:FieldKind ;
+    rdfs:label "Sheet Size Field" ;
+    skos:definition "The paper/sheet size designation of the drawing."@en ;
+    skos:prefLabel "Sheet Size"@en , "Blattgröße"@de ;
+    skos:altLabel "Size"@en , "Format"@en ;
+    skos:example "A1" , "A0" ;
+    skos:inScheme :TitleblockFieldScheme ;
+    adprov:expectedRange xsd:string ;
+    adprov:mapsToFieldProperty :sheetSize .
+
+:DrawingPackageField rdf:type skos:Concept , adprov:FieldKind ;
+    rdfs:label "Drawing Package Field" ;
+    skos:definition "The package, volume or submission grouping the drawing belongs to."@en ;
+    skos:prefLabel "Drawing Package"@en ;
+    skos:altLabel "Package"@en , "Component / Package"@en , "volume"@en ;
+    skos:inScheme :TitleblockFieldScheme ;
+    adprov:expectedRange xsd:string ;
+    adprov:mapsToFieldProperty :packageName .
+
+:StatusField rdf:type skos:Concept , adprov:FieldKind ;
+    rdfs:label "Status Field" ;
+    skos:definition "The issue status / suitability of the drawing, e.g. IFC (Issued for Construction), IFR (Issued for Review), AFC (Approved for Construction)."@en ;
+    skos:prefLabel "Status"@en ;
+    skos:altLabel "Suitability"@en , "Issue"@en , "status code"@en , "Status"@de ;
+    skos:example "IFC" , "IFR" , "AFC" ;
+    skos:inScheme :TitleblockFieldScheme ;
+    adprov:expectedRange xsd:string ;
+    adprov:mapsToFieldProperty :statusLabel .
+
+#################################################################
+#    Unidentified-field sentinel
+#
+#    The field kind of a title-block field that matched no member of the
+#    TitleblockFieldScheme: a valid adprov:assertsFieldKind target, and
+#    deliberately not in the scheme, so it is never looked for.
+#################################################################
+
+:UnidentifiedField rdf:type skos:Concept , adprov:FieldKind ;
+    rdfs:label "Unidentified Field" ;
+    skos:definition "The field kind of an extracted title-block field whose kind matched no member of the TitleblockFieldScheme. Its assertion keeps the caption as printed (adprov:capturedCaption) and the value, so nothing is lost, and is never promoted (this kind has no adprov:mapsToFieldProperty). It is not a member of the scheme, so it is never looked for. A high share of assertions bound to it points to a field ADIRO does not cover yet, or to a failure in extraction."@en .
+
+#################################################################
+#    Deprecated — the UC-03 reference terms, now defined in adiro_drawing_symbology (#277)
+#################################################################
+
+# Each IRI below was released in this module. The term is now defined in adiro_drawing_symbology, which imports this
+# module, so a reference expression is defined next to ReferenceSymbol. The old IRI stays, deprecated and equivalent to
+# the new term, so data typed with it is also typed with the new one; it carries no isComputerVisionLabel and no
+# exampleImage, so the annotation tooling offers one label, not two.
+
+# The two properties are declared here as typing stubs, like the PROV-O terms in adiro_provenance: without the declaration a
+# reader that does not load adiro_drawing_symbology cannot read the owl:equivalentProperty below, and drops the statement.
+adsym:denotesDrawingSheet rdf:type owl:ObjectProperty .
+adsym:inlineReferencesLayout rdf:type owl:ObjectProperty .
+
+:ReferenceExpression rdf:type owl:Class ;
+    rdfs:subClassOf :DrawingElement ;
+    rdfs:label "Reference expression" ;
+    rdfs:comment "Deprecated: use ReferenceExpression of adiro_drawing_symbology, the same class defined in the module that holds the reference symbol. Everything typed with this class is also typed with that class." ;
+    owl:deprecated "true"^^xsd:boolean ;
+    owl:equivalentClass adsym:ReferenceExpression ;
+    dcterms:isReplacedBy adsym:ReferenceExpression .
+
+:DrawingIdentifierMention rdf:type owl:Class ;
+    rdfs:subClassOf :DrawingElement ;
+    rdfs:label "Drawing identifier mention" ;
+    rdfs:comment "Deprecated: use DrawingIdentifierMention of adiro_drawing_symbology, the same class defined in the module that holds the reference symbol. Everything typed with this class is also typed with that class." ;
+    owl:deprecated "true"^^xsd:boolean ;
+    owl:equivalentClass adsym:DrawingIdentifierMention ;
+    dcterms:isReplacedBy adsym:DrawingIdentifierMention .
+
+:LayoutIdentifierMention rdf:type owl:Class ;
+    rdfs:subClassOf :DrawingElement ;
+    rdfs:label "Layout identifier mention" ;
+    rdfs:comment "Deprecated: use LayoutIdentifierMention of adiro_drawing_symbology, the same class defined in the module that holds the reference symbol. Everything typed with this class is also typed with that class." ;
+    owl:deprecated "true"^^xsd:boolean ;
+    owl:equivalentClass adsym:LayoutIdentifierMention ;
+    dcterms:isReplacedBy adsym:LayoutIdentifierMention .
+
+:InlineLayoutSheetReference rdf:type owl:Class ;
+    rdfs:subClassOf :ReferenceExpression ;
+    rdfs:label "Inline layout and sheet reference" ;
+    rdfs:comment "Deprecated: use InlineLayoutDrawingReference of adiro_drawing_symbology, the same class under a name that says drawing, not sheet, defined in the module that holds the reference symbol. Everything typed with this class is also typed with that class." ;
+    owl:deprecated "true"^^xsd:boolean ;
+    owl:equivalentClass adsym:InlineLayoutDrawingReference ;
+    dcterms:isReplacedBy adsym:InlineLayoutDrawingReference .
+
+:StandaloneSheetReference rdf:type owl:Class ;
+    rdfs:subClassOf :DrawingIdentifierMention , :ReferenceExpression ;
+    rdfs:label "Standalone sheet reference" ;
+    rdfs:comment "Deprecated: use StandaloneDrawingReference of adiro_drawing_symbology, the same class under a name that says drawing, not sheet, defined in the module that holds the reference symbol. Everything typed with this class is also typed with that class." ;
+    owl:deprecated "true"^^xsd:boolean ;
+    owl:equivalentClass adsym:StandaloneDrawingReference ;
+    dcterms:isReplacedBy adsym:StandaloneDrawingReference .
+
+:denotesDrawingSheet rdf:type owl:ObjectProperty ;
+    rdfs:label "denotesDrawingSheet" ;
+    skos:definition "The drawing that a reference in a drawing names. Deprecated: it is the same property as denotesDrawingSheet of adiro_drawing_symbology."@en ;
+    rdfs:comment "Deprecated: use denotesDrawingSheet of adiro_drawing_symbology, the same property defined in the module that holds the reference symbol." ;
+    owl:deprecated "true"^^xsd:boolean ;
+    owl:equivalentProperty adsym:denotesDrawingSheet ;
+    dcterms:isReplacedBy adsym:denotesDrawingSheet ;
+    rdfs:domain :DrawingIdentifierMention ;
+    rdfs:range :DrawingSheet .
+
+:inlineReferencesLayout rdf:type owl:ObjectProperty ;
+    rdfs:label "inlineReferencesLayout" ;
+    skos:definition "The layout that a reference placed in the running text of a drawing names. Deprecated: it is the same property as inlineReferencesLayout of adiro_drawing_symbology."@en ;
+    rdfs:comment "Deprecated: use inlineReferencesLayout of adiro_drawing_symbology, the same property defined in the module that holds the reference symbol." ;
+    owl:deprecated "true"^^xsd:boolean ;
+    owl:equivalentProperty adsym:inlineReferencesLayout ;
+    dcterms:isReplacedBy adsym:inlineReferencesLayout ;
+    rdfs:domain :InlineLayoutSheetReference ;
+    rdfs:range :Layout .

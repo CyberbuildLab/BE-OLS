@@ -1,0 +1,426 @@
+@prefix : <https://w3id.org/adiro/adiro_discipline_core#> .
+@prefix admeta: <https://w3id.org/adiro/adiro_drawing_metadata#> .
+@prefix img: <https://w3id.org/adiro/adiro_discipline_core/exampleImage/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix vann: <http://purl.org/vocab/vann/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+
+<https://w3id.org/adiro/adiro_discipline_core> rdf:type owl:Ontology ;
+    rdfs:label "ADIRO Discipline Core Ontology" ;
+    rdfs:comment "The vocabulary that several discipline modules share: materials, section shapes and properties, structural components and loads, and the discipline classes. It builds on the drawing-metadata module and holds the abstractions that more than one discipline reuses, so they are defined once." ;
+    dcterms:title "ADIRO Discipline Core Ontology" ;
+    vann:preferredNamespacePrefix "adcore" ;
+    vann:preferredNamespaceUri "https://w3id.org/adiro/adiro_discipline_core#"^^xsd:anyURI ;
+    dcterms:issued "2026-11-26"^^xsd:date ;
+    dcterms:modified "2026-11-30"^^xsd:date ;
+    dcterms:description "The vocabulary that several discipline modules share: materials, section shapes and properties, structural components and loads, and the discipline classes. It builds on the drawing-metadata module and holds the abstractions that more than one discipline reuses, so they are defined once." ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dcterms:creator "Buro Happold — Machine Learning R&D" ;
+    dcterms:publisher "Buro Happold" ;
+    dcterms:replaces <https://w3id.org/adiro/adiro_domain_common> ;
+    owl:priorVersion <https://w3id.org/adiro/aec_domain_common/1.0.0> ;
+    owl:priorVersion <https://w3id.org/adiro/aec_domain_common/2.0.0> ;
+    owl:priorVersion <https://w3id.org/adiro/aec_domain_common/2.0.1> ;
+    owl:priorVersion <https://w3id.org/adiro/aec_domain_common/2.0.2> ;
+    owl:priorVersion <https://w3id.org/adiro/aec_domain_common/3.0.0> ;
+    owl:priorVersion <https://w3id.org/adiro/aec_domain_common/3.0.1> ;
+    owl:priorVersion <https://w3id.org/adiro/adiro_domain_common/4.0.0> ;
+    owl:priorVersion <https://w3id.org/adiro/adiro_domain_common/4.0.1> ;
+    owl:priorVersion <https://w3id.org/adiro/adiro_discipline_core/5.0.0> ;
+    owl:versionIRI <https://w3id.org/adiro/adiro_discipline_core/5.0.1> ;
+    owl:versionInfo "5.0.1" ;
+    owl:imports <https://w3id.org/adiro/adiro_drawing_metadata> .
+
+#################################################################
+#    Property Classes
+#################################################################
+
+:MaterialProperties rdf:type owl:Class ;
+    rdfs:comment "General property category" ;
+    rdfs:label "Material properties" ;
+    admeta:isComputerVisionLabel "false"^^xsd:boolean .
+
+:Material rdf:type owl:Class ;
+    rdfs:label "Material" ;
+    rdfs:comment "A construction material a drawing element is made of." ;
+    admeta:isComputerVisionLabel "false"^^xsd:boolean ;
+    rdfs:subClassOf :MaterialProperties .
+
+:FunctionalProperties rdf:type owl:Class ;
+    rdfs:comment "General property category" ;
+    rdfs:label "Functional properties" ;
+    admeta:isComputerVisionLabel "false"^^xsd:boolean .
+
+:Function rdf:type owl:Class ;
+    rdfs:label "Function" ;
+    rdfs:comment "The functional role of a drawing element." ;
+    admeta:isComputerVisionLabel "false"^^xsd:boolean ;
+    rdfs:subClassOf :FunctionalProperties .
+
+:GeometricProperties rdf:type owl:Class ;
+    rdfs:comment "General property category" ;
+    rdfs:label "Geometric properties" ;
+    admeta:isComputerVisionLabel "false"^^xsd:boolean .
+
+:SectionProperties rdf:type owl:Class ;
+    rdfs:comment "General property category" ;
+    rdfs:label "Section properties" ;
+    admeta:isComputerVisionLabel "false"^^xsd:boolean .
+
+:StructuralProperties rdf:type owl:Class ;
+    rdfs:comment "General property category" ;
+    rdfs:label "Structural properties" ;
+    admeta:isComputerVisionLabel "false"^^xsd:boolean .
+
+#################################################################
+#    Material Subclasses
+#################################################################
+
+:Aluminium rdf:type owl:Class ;
+    rdfs:label "Aluminium" ;
+    rdfs:comment "Aluminium as a construction material." ;
+    admeta:isComputerVisionLabel "false"^^xsd:boolean ;
+    rdfs:subClassOf :Material .
+
+:Concrete rdf:type owl:Class ;
+    rdfs:label "Concrete" ;
+    rdfs:comment "Concrete as a construction material." ;
+    admeta:isComputerVisionLabel "false"^^xsd:boolean ;
+    rdfs:subClassOf :Material .
+
+:Glass rdf:type owl:Class ;
+    rdfs:label "Glass" ;
+    rdfs:comment "Glass as a construction material." ;
+    admeta:isComputerVisionLabel "false"^^xsd:boolean ;
+    rdfs:subClassOf :Material .
+
+:Metal rdf:type owl:Class ;
+    rdfs:label "Metal" ;
+    rdfs:comment "Metal as a construction material, such as steel or aluminium." ;
+    admeta:isComputerVisionLabel "false"^^xsd:boolean ;
+    rdfs:subClassOf :Material .
+
+:Timber rdf:type owl:Class ;
+    rdfs:label "Timber" ;
+    rdfs:comment "Timber (wood) as a construction material." ;
+    admeta:isComputerVisionLabel "false"^^xsd:boolean ;
+    rdfs:subClassOf :Material .
+
+:Polycarbonate rdf:type owl:Class ;
+    rdfs:label "Polycarbonate" ;
+    rdfs:comment "Polycarbonate, a transparent plastic used as a glazing material." ;
+    admeta:isComputerVisionLabel "false"^^xsd:boolean ;
+    rdfs:subClassOf :Material .
+
+:Precast rdf:type owl:Class ;
+    rdfs:label "Precast" ;
+    rdfs:comment "Precast concrete, cast off-site in reusable moulds before installation." ;
+    admeta:isComputerVisionLabel "false"^^xsd:boolean ;
+    rdfs:subClassOf :Material .
+
+:Clay rdf:type owl:Class ;
+    rdfs:label "Clay" ;
+    rdfs:comment "Clay as a construction material, e.g. for bricks or tiles." ;
+    admeta:isComputerVisionLabel "false"^^xsd:boolean ;
+    rdfs:subClassOf :Material .
+
+#################################################################
+#    Facing Material
+#################################################################
+
+:FacingMaterial rdf:type owl:Class ;
+    rdfs:comment "Can be standalone label - material used for facing" ;
+    rdfs:label "Facing material" ;
+    admeta:isComputerVisionLabel "false"^^xsd:boolean .
+
+:Brick rdf:type owl:Class ;
+    rdfs:label "Brick" ;
+    rdfs:comment "Brick used as a facing material." ;
+    admeta:isComputerVisionLabel "false"^^xsd:boolean ;
+    rdfs:subClassOf :FacingMaterial .
+
+:Stone rdf:type owl:Class ;
+    rdfs:label "Stone" ;
+    rdfs:comment "Stone used as a facing material." ;
+    admeta:isComputerVisionLabel "false"^^xsd:boolean ;
+    rdfs:subClassOf :FacingMaterial .
+
+:Terracotta rdf:type owl:Class ;
+    rdfs:label "Terracotta" ;
+    rdfs:comment "Terracotta (fired clay) used as a facing material." ;
+    admeta:isComputerVisionLabel "false"^^xsd:boolean ;
+    rdfs:subClassOf :FacingMaterial .
+
+#################################################################
+#    Section/Shape Properties
+#################################################################
+
+:SectionShape rdf:type owl:Class ;
+    rdfs:label "Section shape" ;
+    rdfs:comment "The cross-sectional profile of a structural section, such as an I-section, CHS or RHS." ;
+    admeta:isComputerVisionLabel "false"^^xsd:boolean ;
+    rdfs:subClassOf :SectionProperties .
+
+:GenericShapeProperty rdf:type owl:Class ;
+    rdfs:label "Generic shape property" ;
+    rdfs:comment "A generic shape descriptor, such as circular, rectangular or square." ;
+    admeta:isComputerVisionLabel "false"^^xsd:boolean ;
+    rdfs:subClassOf :SectionProperties .
+
+:Symmetry rdf:type owl:Class ;
+    rdfs:label "Symmetry" ;
+    rdfs:comment "Whether a section or shape is symmetrical or asymmetrical." ;
+    admeta:isComputerVisionLabel "false"^^xsd:boolean ;
+    rdfs:subClassOf :SectionProperties .
+
+:CHS rdf:type owl:Class ;
+    rdfs:label "CHS" ;
+    rdfs:comment "Circular hollow section - a hollow structural section with a circular profile." ;
+    admeta:exampleImage img:CHS_01.png ;
+    admeta:isComputerVisionLabel "false"^^xsd:boolean ;
+    rdfs:subClassOf :SectionShape .
+
+:ISection rdf:type owl:Class ;
+    rdfs:label "I-section" ;
+    rdfs:comment "I-section - a structural section with an I- or H-shaped profile, such as a universal beam or column." ;
+    admeta:exampleImage img:ISection_01.png ;
+    admeta:isComputerVisionLabel "false"^^xsd:boolean ;
+    rdfs:subClassOf :SectionShape .
+
+:RHS rdf:type owl:Class ;
+    rdfs:label "RHS" ;
+    rdfs:comment "Rectangular hollow section - a hollow structural section with a rectangular profile." ;
+    admeta:exampleImage img:RHS_01.png ;
+    admeta:isComputerVisionLabel "false"^^xsd:boolean ;
+    rdfs:subClassOf :SectionShape .
+
+:SectionChannel rdf:type owl:Class ;
+    rdfs:label "Channel (section)" ;
+    rdfs:comment "Channel section - a structural section with a C-shaped (channel) profile." ;
+    admeta:exampleImage img:SectionChannel_01.png ;
+    admeta:isComputerVisionLabel "false"^^xsd:boolean ;
+    rdfs:subClassOf :SectionShape .
+
+:TopHat rdf:type owl:Class ;
+    rdfs:label "Top hat" ;
+    rdfs:comment "Top-hat section - a cold-formed section with a top-hat-shaped profile." ;
+    admeta:exampleImage img:TopHat_01.png ;
+    admeta:isComputerVisionLabel "false"^^xsd:boolean ;
+    rdfs:subClassOf :SectionShape .
+
+:Circular rdf:type owl:Class ;
+    rdfs:label "Circular" ;
+    rdfs:comment "A circular shape." ;
+    admeta:isComputerVisionLabel "false"^^xsd:boolean ;
+    rdfs:subClassOf :GenericShapeProperty .
+
+:Rectangular rdf:type owl:Class ;
+    rdfs:label "Rectangular" ;
+    rdfs:comment "A rectangular shape." ;
+    admeta:isComputerVisionLabel "false"^^xsd:boolean ;
+    rdfs:subClassOf :GenericShapeProperty .
+
+:Square rdf:type owl:Class ;
+    rdfs:label "Square" ;
+    rdfs:comment "A square shape." ;
+    admeta:isComputerVisionLabel "false"^^xsd:boolean ;
+    rdfs:subClassOf :GenericShapeProperty .
+
+:Asymmetrical rdf:type owl:Class ;
+    rdfs:label "Asymmetrical" ;
+    rdfs:comment "An asymmetrical section or shape, without an axis of symmetry." ;
+    admeta:isComputerVisionLabel "false"^^xsd:boolean ;
+    rdfs:subClassOf :Symmetry .
+
+:Symmetrical rdf:type owl:Class ;
+    rdfs:label "Symmetrical" ;
+    rdfs:comment "A symmetrical section or shape, with an axis of symmetry." ;
+    admeta:isComputerVisionLabel "false"^^xsd:boolean ;
+    rdfs:subClassOf :Symmetry .
+
+#################################################################
+#    Structural Properties
+#################################################################
+
+:DeadLoad rdf:type owl:Class ;
+    rdfs:label "Dead Load" ;
+    rdfs:comment "Dead load - the permanent, static load of a structure's own weight and fixed components." ;
+    admeta:isComputerVisionLabel "false"^^xsd:boolean ;
+    rdfs:subClassOf :StructuralProperties .
+
+:Restraint rdf:type owl:Class ;
+    rdfs:label "Restraint" ;
+    rdfs:comment "A structural restraint - a support that limits the movement of a member." ;
+    admeta:isComputerVisionLabel "false"^^xsd:boolean ;
+    rdfs:subClassOf :StructuralProperties .
+
+#################################################################
+#    Structural Components
+#################################################################
+
+:StructuralComponent rdf:type owl:Class ;
+    rdfs:comment "Structural component - part of support type" ;
+    rdfs:label "Structural component" ;
+    admeta:isComputerVisionLabel "false"^^xsd:boolean .
+
+:LinearStructuralComponent rdf:type owl:Class ;
+    rdfs:label "Linear structural component" ;
+    rdfs:comment "A structural component that is essentially linear, such as a beam, column or cable." ;
+    admeta:isComputerVisionLabel "false"^^xsd:boolean ;
+    rdfs:subClassOf :StructuralComponent .
+
+:PanelStructuralComponent rdf:type owl:Class ;
+    rdfs:label "Panel structural component" ;
+    rdfs:comment "A structural component that is essentially a panel or plate, such as a slab or wall." ;
+    admeta:isComputerVisionLabel "false"^^xsd:boolean ;
+    rdfs:subClassOf :StructuralComponent .
+
+:StructuralMember rdf:type owl:Class ;
+    rdfs:label "Structural member" ;
+    rdfs:comment "A linear structural member, such as a beam or column." ;
+    admeta:isComputerVisionLabel "false"^^xsd:boolean ;
+    rdfs:subClassOf :LinearStructuralComponent .
+
+:Beam rdf:type owl:Class ;
+    rdfs:label "Beam" ;
+    rdfs:comment "A beam - a structural member that carries load across a span, usually horizontally." ;
+    admeta:isComputerVisionLabel "false"^^xsd:boolean ;
+    rdfs:subClassOf :StructuralMember .
+
+:Column rdf:type owl:Class ;
+    rdfs:label "Column" ;
+    rdfs:comment "A column - a vertical structural member that carries load in compression." ;
+    admeta:isComputerVisionLabel "false"^^xsd:boolean ;
+    rdfs:subClassOf :StructuralMember .
+
+:ChordBracing rdf:type owl:Class ;
+    rdfs:label "Chord/bracing" ;
+    rdfs:comment "A chord or bracing member of a truss or braced frame." ;
+    admeta:isComputerVisionLabel "false"^^xsd:boolean ;
+    rdfs:subClassOf :StructuralMember .
+
+:Cable rdf:type owl:Class ;
+    rdfs:label "Cable" ;
+    rdfs:comment "A cable - a structural member that carries load in tension." ;
+    admeta:isComputerVisionLabel "false"^^xsd:boolean ;
+    rdfs:subClassOf :LinearStructuralComponent .
+
+:Slab rdf:type owl:Class ;
+    rdfs:label "Slab" ;
+    rdfs:comment "A slab - a flat horizontal structural panel, such as a floor or roof slab." ;
+    admeta:isComputerVisionLabel "false"^^xsd:boolean ;
+    rdfs:subClassOf :PanelStructuralComponent .
+
+:Wall rdf:type owl:Class ;
+    rdfs:label "Wall" ;
+    rdfs:comment "A wall - a vertical structural panel." ;
+    admeta:isComputerVisionLabel "false"^^xsd:boolean ;
+    rdfs:subClassOf :PanelStructuralComponent .
+
+:Upstand rdf:type owl:Class ;
+    rdfs:label "Upstand" ;
+    rdfs:comment "An upstand - an upward projection at the edge of a slab or panel, such as a parapet." ;
+    admeta:isComputerVisionLabel "false"^^xsd:boolean ;
+    rdfs:subClassOf :PanelStructuralComponent .
+
+###  hasDiscipline
+
+:hasDiscipline rdf:type owl:ObjectProperty ;
+    rdfs:label "hasDiscipline" ;
+    rdfs:comment "Links a Layout to an AEC discipline. Discipline characterises the Layout itself, not its content type — the two are orthogonal axes." ;
+    rdfs:domain admeta:Layout ;
+    rdfs:range :Discipline .
+
+###  Discipline
+
+:Discipline rdf:type owl:Class ;
+    rdfs:label "Discipline" ;
+    rdfs:comment "The engineering or architectural discipline associated with a Layout." ;
+    admeta:isComputerVisionLabel "false"^^xsd:boolean .
+
+admeta:Layout rdfs:subClassOf [
+    rdf:type owl:Restriction ;
+    owl:onProperty :hasDiscipline ;
+    owl:minQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+    owl:onClass :Discipline
+] .
+
+:Architectural rdf:type owl:Class ;
+    rdfs:label "Architectural" ;
+    rdfs:comment "The architectural discipline." ;
+    admeta:isComputerVisionLabel "false"^^xsd:boolean ;
+    admeta:isComputerVisionOptionalLabel "true"^^xsd:boolean ;
+    rdfs:subClassOf :Discipline .
+
+:Facade rdf:type owl:Class ;
+    rdfs:label "Facade" ;
+    rdfs:comment "The facade-engineering discipline." ;
+    admeta:isComputerVisionLabel "false"^^xsd:boolean ;
+    admeta:isComputerVisionOptionalLabel "true"^^xsd:boolean ;
+    rdfs:subClassOf :Architectural .
+
+:Structural rdf:type owl:Class ;
+    rdfs:label "Structural" ;
+    rdfs:comment "The structural-engineering discipline." ;
+    admeta:isComputerVisionLabel "false"^^xsd:boolean ;
+    admeta:isComputerVisionOptionalLabel "true"^^xsd:boolean ;
+    rdfs:subClassOf :Discipline .
+
+:MEP rdf:type owl:Class ;
+    rdfs:label "MEP" ;
+    rdfs:comment "Mechanical, Electrical, and Plumbing." ;
+    admeta:isComputerVisionLabel "false"^^xsd:boolean ;
+    admeta:isComputerVisionOptionalLabel "true"^^xsd:boolean ;
+    rdfs:subClassOf :Discipline .
+
+:Mechanical rdf:type owl:Class ;
+    rdfs:label "Mechanical" ;
+    rdfs:comment "The mechanical-engineering discipline, part of MEP." ;
+    admeta:isComputerVisionLabel "false"^^xsd:boolean ;
+    admeta:isComputerVisionOptionalLabel "true"^^xsd:boolean ;
+    rdfs:subClassOf :MEP .
+
+:Electrical rdf:type owl:Class ;
+    rdfs:label "Electrical" ;
+    rdfs:comment "The electrical-engineering discipline, part of MEP." ;
+    admeta:isComputerVisionLabel "false"^^xsd:boolean ;
+    admeta:isComputerVisionOptionalLabel "true"^^xsd:boolean ;
+    rdfs:subClassOf :MEP .
+
+:Plumbing rdf:type owl:Class ;
+    rdfs:label "Plumbing" ;
+    rdfs:comment "The plumbing discipline, part of MEP." ;
+    admeta:isComputerVisionLabel "false"^^xsd:boolean ;
+    admeta:isComputerVisionOptionalLabel "true"^^xsd:boolean ;
+    rdfs:subClassOf :MEP .
+
+:Lighting rdf:type owl:Class ;
+    rdfs:label "Lighting" ;
+    rdfs:comment "The lighting discipline, a specialisation of electrical." ;
+    admeta:isComputerVisionLabel "false"^^xsd:boolean ;
+    admeta:isComputerVisionOptionalLabel "true"^^xsd:boolean ;
+    rdfs:subClassOf :Electrical .
+
+:FireLifeSafety rdf:type owl:Class ;
+    rdfs:label "Fire life safety" ;
+    rdfs:comment "The fire and life-safety discipline." ;
+    admeta:isComputerVisionLabel "false"^^xsd:boolean ;
+    admeta:isComputerVisionOptionalLabel "true"^^xsd:boolean ;
+    rdfs:subClassOf :Architectural .
+
+:Masterplan rdf:type owl:Class ;
+    rdfs:label "Masterplan" ;
+    rdfs:comment "The masterplanning discipline, covering site-wide planning." ;
+    admeta:isComputerVisionLabel "false"^^xsd:boolean ;
+    admeta:isComputerVisionOptionalLabel "true"^^xsd:boolean ;
+    rdfs:subClassOf :Discipline .
+
+:Civil rdf:type owl:Class ;
+    rdfs:label "Civil" ;
+    rdfs:comment "Civil engineering discipline." ;
+    admeta:isComputerVisionLabel "false"^^xsd:boolean ;
+    admeta:isComputerVisionOptionalLabel "true"^^xsd:boolean ;
+    rdfs:subClassOf :Discipline .
