@@ -1,0 +1,62 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>BE-OLS Ontology Evaluator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="evaluate.css?v=16">
+</head>
+<body>
+<main class="wrap">
+  <section class="intro">
+    <h1>BE-OLS Ontology Evaluator</h1>
+  </section>
+
+  <section class="panel" aria-label="Upload">
+    <div class="input-grid">
+      <div class="input-main">
+        <label class="drop" id="drop" for="file">
+          <input type="file" id="file" accept=".ttl,.owl,.rdf,.xml,.nt,.n3,.trig,.jsonld,.json">
+          <strong>Drop your file or click to choose</strong>
+          <span class="formats">Allowed file types: .ttl .owl .rdf .nt .trig .jsonld</span>
+          <span class="file-name" id="file-name"></span>
+        </label>
+      </div>
+      <div class="btn-row"><button class="primary" id="run" type="button">Evaluate</button></div>
+    </div>
+  </section>
+
+  <section class="panel error" id="error" hidden>
+    <h2 id="error-title">The file could not be read</h2>
+    <p id="error-msg"></p>
+  </section>
+
+  <section id="report" aria-live="polite"></section>
+
+  <details class="method">
+    <summary>How scores work</summary>
+    <ul>
+      <li><b>Connectivity (0 to 3):</b> links to an upper vocabulary, a BE-OLS ontology and a meta schema.</li>
+      <li><b>Accessibility (0 to 3):</b> conceptual model (any ontology in an RDF file has one), serialization, persistent IRI (for example on w3id.org or purl.org).</li>
+      <li><b>Documentation &amp; Reuse (0 to 2):</b> documentation link, rdfs:comment coverage.</li>
+      <li><b>Governance (0 to 3):</b> license, version, creator.</li>
+    </ul>  </details>
+
+</main>
+
+<footer class="footer">
+  <div class="social-icons">
+    <a href="https://x.com/europeanC3" target="_blank"><img src="images/twitter.png" alt="Twitter"></a>
+    <a href="https://www.linkedin.com/company/european-council-for-computing-in-construction" target="_blank"><img src="images/linkedin.png" alt="LinkedIn"></a>
+  </div>
+  <p>&copy; Copyright EC3 M&amp;S Committee 2026 | All rights reserved.</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/n3@1.17.2/browser/n3.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.js"></script>
+<script src="evaluate.js?v=14"></script>
+</body>
+</html>
